@@ -1,12 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
 
@@ -17,1697 +19,542 @@
 
 body {
     margin: 0;
-    background: #ffffff;
+    padding: 0;
+    min-height: 100dvh;
+    background: #f5f5f5;
     font-family: Arial, sans-serif;
 }
 
-/* Sticky Green Header */
+/* ==========================
+   CANCELLED TOP NAVIGATION
+========================== */
 
-.orderPlacedHeader {
+.orderCancelledHeader {
     position: sticky;
     top: 0;
-    z-index: 1000;
-    width: 100%;
-    background: #16a34a;
-    color: #ffffff;
-}
+    z-index: 100;
 
-.orderPlacedTopBar {
     width: 100%;
+
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 38px 16px 12px;
+    gap: 10px;
+
+    padding: 38px 12px 8px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e8e8e8;
 }
 
-.orderPlacedBack,
-.orderPlacedHelp {
-    width: 36px;
-    height: 36px;
+/* Back & Help Buttons */
+
+.orderCancelledBack,
+.orderCancelledHelp {
+    width: 26px;
+    height: 30px;
     flex-shrink: 0;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    border: none;
+
     background: transparent;
-    color: #ffffff;
-    font-size: 21px;
-    cursor: pointer;
+    border: none;
+    outline: none;
+
+    color: #181818;
+    font-size: 18px;
+
     padding: 0;
+    margin: 0;
+    cursor: pointer;
 }
 
-.orderPlacedRestaurantName {
+/* Order Details */
+
+.orderCancelledHeaderDetails {
     flex: 1;
     min-width: 0;
-    max-width: 190px;
-    margin: 0 auto;
-    text-align: center;
-    font-size: 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.orderCancelledId {
+    font-size: 14px;
     font-weight: 600;
-    line-height: 21px;
-    color: #ffffff;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
+    line-height: 18px;
+    color: #181818;
+}
+
+.orderCancelledStatus {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 14px;
+    color: #dc2626;
+}
+
+/* ==========================
+   LOCATION SECTION
+========================== */
+
+.orderCancelledLocationSection {
+    width: 100%;
+    padding: 22px 16px 16px;
+    background: #ffffff;
+}
+
+.orderCancelledLocationRow {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* ==========================
+   BOLD BLACK LOCATION ICON
+========================== */
+
+.orderCancelledLocationIcon {
+    width: 22px;
+    min-width: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #181818;
+    background: transparent;
+
+    flex-shrink: 0;
+}
+
+.orderCancelledLocationIcon svg {
+    width: 18px;
+    height: 18px;
+
+    fill: none;
+    stroke: currentColor;
+
+    /* Increased Outline Thickness */
+    stroke-width: 2.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    display: block;
+}
+
+/* ==========================
+   RESTAURANT DETAILS
+========================== */
+
+.orderCancelledLocationDetails {
+    flex: 1;
+    min-width: 0;
+}
+
+.orderCancelledRestaurantName {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 19px;
+    color: #15803d;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    margin-bottom: 4px;
+}
+
+.orderCancelledRestaurantAddress {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 17px;
+    color: #555960;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ==========================
+   CANCELLED DELIVERY ROUTE
+========================== */
+
+.orderCancelledRoute {
+    width: 22px;
+    height: 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.orderCancelledRouteLine {
+    height: 14px;
+    border-left: 1.5px dashed #aaaaaa;
+}
+
+.orderCancelledRouteCross {
+    font-size: 15px;
+    line-height: 15px;
+    color: #dc6672;
+}
+
+/* ==========================
+   CUSTOMER DETAILS
+========================== */
+
+.orderCancelledCustomerName {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 19px;
+    color: #353840;
+
+    margin-bottom: 4px;
+}
+
+.orderCancelledCustomerAddress {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 17px;
+    color: #555960;
+
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
+
     overflow: hidden;
 }
 
-.orderPlacedStatus {
-    width: 100%;
-    padding: 6px 12px 12px;
-    text-align: center;
-    white-space: nowrap;
-    font-family: Arial, sans-serif;
-    font-size: clamp(9px, calc(6vw - 3px), 25px);
-    font-weight: 800;
-    line-height: 1.4;
-    color: #ffffff;
+/* Address Bottom Divider */
+
+.orderCancelledAddressDivider {
+    height: 1px;
+    background: #dddddd;
+    margin: 10px 0 0 36px;
 }
 
-/* ==============================
-   NEW MESSAGE NOTIFICATION
-================================ */
+/* ==========================
+   CANCELLED DATE & TIME
+========================== */
 
-.orderPlacedMessageBar {
-    display: none;
+.orderCancelledDateRow {
     width: 100%;
-    background: #ffffff;
-    color: #171717;
-    border-bottom: 1px solid #eeeeee;
-}
 
-.orderPlacedMessageBar.isVisible {
-    display: block;
-    animation: orderPlacedMessageSlide 0.25s ease;
-}
-
-.orderPlacedMessageInner {
-    width: 100%;
-    min-height: 54px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
+    gap: 14px;
+
+    padding: 24px 0 4px;
 }
 
-/* Black FA Chat Icon */
+.orderCancelledDateIcon {
+    width: 22px;
+    min-width: 22px;
 
-.orderPlacedMessageIcon {
-    font-size: 22px;
-    color: #171717;
-    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #dc6672;
+    font-size: 17px;
 }
 
-/* Two Line Message Text */
-
-.orderPlacedMessageInfo {
+.orderCancelledDateText {
     flex: 1;
     min-width: 0;
-    font-family: Arial, sans-serif;
+
     font-size: 13px;
-    font-weight: 500;
-    line-height: 17px;
-    color: #171717;
+    font-weight: 400;
+    line-height: 18px;
+    color: #555960;
 }
+.orderCancelledBillHeading {
+    width: 100%;
+    padding: 16px 16px 12px;
 
-.orderPlacedMessageLine {
-    display: block;
-    white-space: nowrap;
-}
-
-/* Chat Now - Only Text */
-
-.orderPlacedMessageChatNow {
-    flex-shrink: 0;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    padding: 0;
-    margin: 0;
-    color: #ef4444;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-}
+    line-height: 18px;
+    letter-spacing: 1.5px;
 
-/* Close X */
+    color: #777777;
+    text-align: left;
+    text-transform: uppercase;
 
-.orderPlacedMessageClose {
-    width: 22px;
-    height: 28px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
     background: transparent;
     border: none;
-    color: #777777;
-    font-size: 15px;
-    cursor: pointer;
 }
 
-@keyframes orderPlacedMessageSlide {
-    from {
-        opacity: 0;
-        transform: translateY(-5px);
-    }
+/* Bill details */
+.orderCancelledBillCard { background:#fff; padding:16px; width:100%; }
+.orderCancelledBillRow { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; line-height:19px; color:#555960; }
+.orderCancelledBillItem { display:flex; align-items:center; gap:9px; min-width:0; }
+.orderCancelledFoodMark { width:12px; height:12px; border:1px solid currentColor; border-radius:2px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+.orderCancelledFoodMark::after { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
+.orderCancelledFoodMark.veg { color:#15803d; }
+.orderCancelledFoodMark.nonveg { color:#dc2626; }
+.orderCancelledBillItems { display:grid; gap:12px; padding-bottom:15px; border-bottom:1px dotted #aaa; }
+.orderCancelledBillBreakdown { display:grid; gap:10px; padding:12px 0; }
+.orderCancelledBillPrices { display:flex; align-items:center; gap:10px; white-space:nowrap; }
+.orderCancelledBillOld { color:#b9b9b9; text-decoration:line-through; }
+.orderCancelledBillCurrent { color:#181818; font-weight:500; }
+.orderCancelledBillGreen { color:#15803d; }
+.orderCancelledBillTotal { border-top:1px solid #e8e8e8; padding-top:15px; }
+.orderCancelledBillTotal strong { color:#252830; font-size:14px; white-space:nowrap; }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
-/* Map */
-
-.orderPlacedMapWrapper {
-    position: relative;
-    width: 100%;
-    background: #ffffff;
-    isolation: isolate;
-}
-
-#orderPlacedMap {
-    width: 100%;
-    height: 55vh;
-    height: 55dvh;
-    margin: 0;
-    padding: 0;
-    border: none;
-    border-radius: 0;
-    background: #e9ede5;
-    z-index: 1;
-    transition: height 0.35s ease;
-}
-
-.orderPlacedMapWrapper.isExpanded #orderPlacedMap {
-    height: 80vh;
-    height: 80dvh;
-}
-
-.orderPlacedMapExpand {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    z-index: 5;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #ffffff;
-    color: #17243B;
-    border: none;
-    border-radius: 50%;
-    font-size: 18px;
-    cursor: pointer;
-    padding: 0;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-}
-
-.orderPlacedMapFade {
-    position: absolute;
+/* Fixed reorder footer */
+body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+.orderCancelledReorderFooter {
+    position: fixed;
+    bottom: 0;
     left: 0;
     right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 45%;
-    z-index: 2;
-    pointer-events: none;
-
-    background: linear-gradient(
-        to bottom,
-        rgba(255,255,255,0) 0%,
-        rgba(255,255,255,0.15) 20%,
-        rgba(255,255,255,0.45) 45%,
-        rgba(255,255,255,0.85) 75%,
-        #ffffff 100%
-    );
-}
-
-#orderPlacedMap .leaflet-bottom {
-    bottom: 110px;
-}
-
-/* Main Content Box */
-
-.orderPlacedContentBox {
-    position: relative;
-    z-index: 10;
-    width: calc(100% - 24px);
-    min-height: 200px;
-    margin: -90px auto 16px;
-    padding: 18px 16px;
+    z-index: 110;
     background: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 3px 18px rgba(0,0,0,0.10);
+    padding: 10px 12px calc(16px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid #eeeeee;
 }
-
-/* Delivery Partner */
-
-.orderPlacedPartnerSection {
-    display: none;
+.orderCancelledReorderButton {
     width: 100%;
-}
-
-.orderPlacedPartnerSection.isVisible {
-    display: block;
-    animation: orderPlacedPartnerFade 0.3s ease;
-}
-
-@keyframes orderPlacedPartnerFade {
-    from {
-        opacity: 0;
-        transform: translateY(-5px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.orderPlacedPartnerRow {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.orderPlacedPartnerImage {
-    width: 45px;
-    height: 45px;
-    min-width: 45px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #f3f4f6;
-    display: block;
-}
-
-.orderPlacedPartnerInfo {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-}
-
-.orderPlacedPartnerName {
-    display: block;
-    width: 100%;
-    font-family: Arial, sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 19px;
-    color: #17243B;
-    margin-bottom: 5px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: clip;
-}
-
-.orderPlacedPartnerStatus {
-    width: 100%;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 17px;
-    color: #16a34a;
-    white-space: nowrap;
-}
-
-.orderPlacedPartnerActions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 6px;
-    flex-shrink: 0;
-}
-
-.orderPlacedPartnerChat,
-.orderPlacedPartnerCall {
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    border-radius: 50%;
-    background: #f5f5f5;
-    color: #16a34a;
-    font-size: 16px;
-    cursor: pointer;
-    padding: 0;
-    transition: transform 0.15s ease;
-}
-
-.orderPlacedPartnerChat:active,
-.orderPlacedPartnerCall:active {
-    transform: scale(0.92);
-}
-
-.orderPlacedPartnerDivider {
-    width: 100%;
-    height: 1px;
-    background: #e8e8e8;
-    margin: 16px 0;
-}
-
-/* Restaurant Details */
-
-.orderPlacedRestaurantRow {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.orderPlacedRestaurantImage {
-    width: 45px;
-    height: 45px;
-    min-width: 45px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #f3f4f6;
-    display: block;
-}
-
-.orderPlacedRestaurantInfo {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-}
-
-.orderPlacedInfoName {
-    width: 100%;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 19px;
-    color: #17243B;
-    margin-bottom: 5px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: clip;
-}
-
-.orderPlacedInfoAddress {
-    width: 100%;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 17px;
-    color: #777777;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: clip;
-}
-
-.orderPlacedRestaurantCall {
-    width: 40px;
     height: 40px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    border-radius: 50%;
-    background: #f5f5f5;
-    color: #ef4444;
-    font-size: 16px;
-    cursor: pointer;
-    transition: transform 0.15s ease;
-}
-
-.orderPlacedRestaurantCall:active {
-    transform: scale(0.92);
-}
-
-/* Divider Lines */
-
-.orderPlacedDivider {
-    width: 100%;
-    height: 1px;
-    background: #e8e8e8;
-    margin: 16px 0 0;
-}
-
-.orderPlacedSecondDivider {
-    width: 100%;
-    height: 1px;
-    background: #e8e8e8;
-    margin: 0;
-}
-
-/* Order Receipt */
-
-.orderPlacedReceiptRow {
-    width: 100%;
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px 2px 16px 10px;
-    background: transparent;
-    border: none;
-    text-align: left;
-    cursor: pointer;
-    font-family: Arial, sans-serif;
-}
-
-.orderPlacedReceiptIcon {
-    width: 21px;
-    height: 19px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 19px;
-    color: #17243B;
-}
-
-.orderPlacedReceiptInfo {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.orderPlacedReceiptNumber {
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 19px;
-    color: #17243B;
-    white-space: nowrap;
-    overflow: hidden;
-}
-
-.orderPlacedItemsCount {
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
-    color: #16a34a;
-    white-space: nowrap;
-}
-
-.orderPlacedReceiptArrow {
-    align-self: center;
-    flex-shrink: 0;
-    font-size: 15px;
-    color: #17243B;
-    transition: transform 0.3s ease;
-}
-
-.orderPlacedReceiptRow.isOpen
-.orderPlacedReceiptArrow {
-    transform: rotate(180deg);
-}
-
-/* Smooth Dropdown */
-
-.orderPlacedOrderDropdown {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    visibility: hidden;
-
-    transition:
-        grid-template-rows 0.35s ease,
-        opacity 0.25s ease,
-        visibility 0.35s;
-}
-
-.orderPlacedOrderDropdown.isOpen {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    visibility: visible;
-}
-
-.orderPlacedDropdownInner {
-    min-height: 0;
-    overflow: hidden;
-}
-
-.orderPlacedDropdownContent {
-    padding: 0 4px 16px 10px;
-}
-
-/* Order Date & Time */
-
-.orderPlacedDateTime {
-    width: 100%;
-    font-size: 11px;
-    font-weight: 400;
-    line-height: 17px;
-    color: #777777;
-    padding: 0 0 14px;
-    margin-bottom: 12px;
-    border-bottom: 1px dashed #e0e0e0;
-}
-
-/* Ordered Items */
-
-.orderPlacedOrderItems {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 4px 0 16px;
-}
-
-.orderPlacedOrderItem {
-    width: 100%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.orderPlacedOrderItemLeft {
-    flex: 1;
-    min-width: 0;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 20px;
-    color: #17243B;
-    overflow-wrap: anywhere;
-}
-
-.orderPlacedOrderItemQty {
-    font-size: 13px;
-    font-weight: 400;
-    color: #777777;
-    margin-left: 5px;
-    white-space: nowrap;
-}
-
-.orderPlacedOrderItemPrice {
-    flex-shrink: 0;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 20px;
-    color: #17243B;
-    white-space: nowrap;
-}
-
-/* Normal Rupee Symbol */
-
-.orderPlacedRupee {
-    font-family: Arial, sans-serif;
-    font-weight: 400 !important;
-}
-
-/* Bill Details */
-
-.orderPlacedBillDetails {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 15px 0;
-    border-top: 1px dashed #dddddd;
-}
-
-.orderPlacedBillRow {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.orderPlacedBillLabel {
-    font-size: 13px;
-    font-weight: 400;
-    color: #777777;
-}
-
-.orderPlacedBillAmount {
-    font-size: 13px;
-    font-weight: 500;
-    color: #17243B;
-    white-space: nowrap;
-}
-
-.orderPlacedFinalTotal {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 15px 0 2px;
-    border-top: 1px dashed #dddddd;
-}
-
-.orderPlacedFinalTotalLabel {
-    font-size: 15px;
-    font-weight: 700;
-    color: #17243B;
-}
-
-.orderPlacedFinalTotalPrice {
-    font-size: 17px;
-    font-weight: 700;
-    color: #17243B;
-    white-space: nowrap;
-}
-
-/* Help & Support */
-
-.orderPlacedSupportRow {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 2px 4px 2px;
-    background: transparent;
-    border: none;
-    text-align: left;
-    cursor: pointer;
-    font-family: Arial, sans-serif;
-}
-
-.orderPlacedSupportImage {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #f3f4f6;
-    display: block;
-}
-
-.orderPlacedSupportInfo {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.orderPlacedSupportTitle {
-    width: 100%;
-    font-family: Arial, sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 19px;
-    color: #17243B;
-    overflow-wrap: break-word;
-}
-
-.orderPlacedSupportSubtitle {
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 16px;
-    color: #777777;
-}
-
-.orderPlacedSupportArrow {
-    flex-shrink: 0;
-    font-size: 15px;
-    color: #17243B;
-}
-
-/* Payment Section */
-
-.orderPlacedPaymentSection {
-    width: 100%;
-    padding: 16px 2px 2px;
-    margin-top: 16px;
-    border-top: 1px solid #e8e8e8;
-}
-
-.orderPlacedPaymentSection[hidden] {
-    display: none;
-}
-
-.orderPlacedPaymentRow {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.orderPlacedPaymentLabel {
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 20px;
-    color: #17243B;
-}
-
-.orderPlacedPaymentAmount {
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 22px;
-    color: #17243B;
-    white-space: nowrap;
-}
-
-.orderPlacedPaymentSubtitle {
-    width: 100%;
-    margin-top: 7px;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 18px;
-    color: #777777;
-}
-
-/* Cancel Order Button */
-
-.orderPlacedCancelSection {
-    width: 100%;
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid #e8e8e8;
-}
-
-.orderPlacedCancelSection[hidden] {
-    display: none;
-}
-
-.orderPlacedCancelButton {
-    width: 100%;
-    height: 43px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border: 1px solid #d1d5db;
+    border-radius: 30px;
     background: #ffffff;
-    border: 1px solid #ef4444;
-    border-radius: 10px;
-    color: #ef4444;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    font-weight: 600;
+    color: #15803d;
+    font: 600 12px Arial, sans-serif;
     cursor: pointer;
-    transition:
-        background 0.2s ease,
-        transform 0.15s ease;
 }
-
-.orderPlacedCancelButton:active {
-    background: #fff1f1;
-    transform: scale(0.98);
-}
-
-.orderPlacedCancelButton:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.orderPlacedCancelButton.isLoading {
-    opacity: 1;
-    pointer-events: none;
-}
-
-/* Cancel Confirmation Popup */
-
-.orderPlacedCancelOverlay {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(0,0,0,0.45);
-    opacity: 0;
-    visibility: hidden;
-
-    transition:
-        opacity 0.25s ease,
-        visibility 0.25s ease;
-}
-
-.orderPlacedCancelOverlay.isOpen {
-    opacity: 1;
-    visibility: visible;
-}
-
-.orderPlacedCancelPopup {
-    width: 100%;
-    max-width: 340px;
-    padding: 24px 20px 20px;
-    background: #ffffff;
-    border-radius: 20px;
-    text-align: center;
-    transform: translateY(12px) scale(0.96);
-    transition: transform 0.25s ease;
-}
-
-.orderPlacedCancelOverlay.isOpen
-.orderPlacedCancelPopup {
-    transform: translateY(0) scale(1);
-}
-
-.orderPlacedCancelTitle {
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 24px;
-    color: #17243B;
-}
-
-.orderPlacedCancelSubtitle {
-    margin-top: 9px;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 19px;
-    color: #777777;
-}
-
-.orderPlacedCancelActions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 22px;
-}
-
-/* No & Yes Buttons */
-
-.orderPlacedCancelNo,
-.orderPlacedCancelYes {
-    flex: 1;
-    height: 43px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    padding: 0;
-}
-
-.orderPlacedCancelNo {
-    background: #ffffff;
-    border: 1px solid #dddddd;
-    color: #17243B;
-}
-
-.orderPlacedCancelYes {
-    background: #ef4444;
-    border: 1px solid #ef4444;
-    color: #ffffff;
-}
-
-.orderPlacedCancelYes[hidden] {
-    display: none !important;
-}
-
-.orderPlacedCancelYes:disabled,
-.orderPlacedCancelNo:disabled {
-    cursor: not-allowed;
-}
-
-.orderPlacedCancelMessage {
-    font-size: 12px;
-    line-height: 18px;
-    color: #ef4444;
-    margin-top: 10px;
-}
-
-.orderPlacedCancelMessage:empty {
-    display: none;
-}
-
-/* Small Loading Spinner */
-
-.orderPlacedCancelSpinner {
-    display: inline-block;
-    width: 15px;
-    height: 15px;
-    min-width: 15px;
-    flex-shrink: 0;
-    border: 2px solid rgba(239,68,68,0.20);
-    border-top-color: #ef4444;
-    border-radius: 50%;
-    animation: orderPlacedCancelSpin 0.65s linear infinite;
-}
-
-.orderPlacedCancelYes .orderPlacedCancelSpinner {
-    border-color: rgba(255,255,255,0.30);
-    border-top-color: #ffffff;
-}
-
-@keyframes orderPlacedCancelSpin {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-/* Small Mobile Devices */
-
-@media (max-width: 360px) {
-
-    .orderPlacedPartnerRow {
-        gap: 6px;
-    }
-
-    .orderPlacedPartnerActions {
-        gap: 4px;
-    }
-
-    .orderPlacedPartnerChat,
-    .orderPlacedPartnerCall {
-        width: 32px;
-        height: 32px;
-        font-size: 14px;
-    }
-
-    .orderPlacedMessageInner {
-        gap: 7px;
-        padding: 10px 9px;
-    }
-
-    .orderPlacedMessageIcon {
-        font-size: 19px;
-    }
-
-    .orderPlacedMessageChatNow {
-        font-size: 11px;
-    }
-
-    .orderPlacedMessageClose {
-        width: 18px;
-    }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .orderPlacedOrderDropdown,
-    .orderPlacedReceiptArrow,
-    .orderPlacedCancelOverlay,
-    .orderPlacedCancelPopup {
-        transition: none;
-    }
-
-    .orderPlacedMessageBar.isVisible {
-        animation: none;
-    }
-
-}
+.orderCancelledReorderButton:active { opacity: .85; }
 
 </style>
+
 </head>
 
 <body>
 
-<!-- Sticky Green Header -->
+<!-- ==========================
+     TOP NAVIGATION
+========================== -->
 
-<div class="orderPlacedHeader">
+<div class="orderCancelledHeader">
 
-    <div class="orderPlacedTopBar">
+    <!-- Back Button -->
 
-        <button class="orderPlacedBack"
-                aria-label="Go back"
-                onclick="history.back()">
+    <button class="orderCancelledBack"
+            onclick="history.back()"
+            aria-label="Go back">
 
-            <i class="fa-solid fa-arrow-left"></i>
-
-        </button>
-
-        <div class="orderPlacedRestaurantName"
-             id="orderPlacedFullRestaurantName">
-
-            Sri Venkateswara Family Restaurant
-
-        </div>
-
-        <button class="orderPlacedHelp"
-                id="orderPlacedTopHelp"
-                aria-label="Help">
-
-            <i class="fa-regular fa-circle-question"></i>
-
-        </button>
-
-    </div>
-
-    <div class="orderPlacedStatus"
-         id="orderPlacedStatus">
-
-        Order accepted by restaurant
-
-    </div>
-
-    <!-- NEW MESSAGE NOTIFICATION -->
-
-    <div class="orderPlacedMessageBar"
-         id="orderPlacedMessageBar"
-         aria-live="polite">
-
-        <div class="orderPlacedMessageInner">
-
-            <i class="fa-regular fa-comment-dots
-                      orderPlacedMessageIcon"
-               aria-hidden="true"></i>
-
-            <div class="orderPlacedMessageInfo"
-                 id="orderPlacedMessageInfo">
-
-                <span class="orderPlacedMessageLine"
-                      id="orderPlacedMessageText">
-
-                    You have 1 new message
-
-                </span>
-
-                <span class="orderPlacedMessageLine">
-
-                    from the delivery partner
-
-                </span>
-
-            </div>
-
-            <button class="orderPlacedMessageChatNow"
-                    id="orderPlacedMessageChatNow">
-
-                Chat now
-
-            </button>
-
-            <button class="orderPlacedMessageClose"
-                    id="orderPlacedMessageClose"
-                    aria-label="Close notification">
-
-                <i class="fa-solid fa-xmark"></i>
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-<!-- Map -->
-
-<div class="orderPlacedMapWrapper"
-     id="orderPlacedMapWrapper">
-
-    <div id="orderPlacedMap"></div>
-
-    <button class="orderPlacedMapExpand"
-            id="orderPlacedMapExpand"
-            aria-label="Expand map"
-            aria-expanded="false">
-
-        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+        <i class="fa-solid fa-arrow-left"></i>
 
     </button>
 
-    <div class="orderPlacedMapFade"></div>
+    <!-- Order ID & Status -->
 
-</div>
+    <div class="orderCancelledHeaderDetails">
 
-<!-- Main Content Box -->
-
-<div class="orderPlacedContentBox">
-
-    <!-- Delivery Partner -->
-
-    <div class="orderPlacedPartnerSection"
-         id="orderPlacedPartnerSection">
-
-        <div class="orderPlacedPartnerRow">
-
-            <img class="orderPlacedPartnerImage"
-                 id="orderPlacedPartnerImage"
-                 src="partner.webp"
-                 alt="Delivery partner">
-
-            <div class="orderPlacedPartnerInfo"
-                 id="orderPlacedPartnerInfo">
-
-                <div class="orderPlacedPartnerName"
-                     id="orderPlacedPartnerName">
-                </div>
-
-                <div class="orderPlacedPartnerStatus"
-                     id="orderPlacedPartnerStatus">
-                </div>
-
-            </div>
-
-            <div class="orderPlacedPartnerActions">
-
-                <button class="orderPlacedPartnerChat"
-                        id="orderPlacedPartnerChat"
-                        aria-label="Chat with delivery partner">
-
-                    <i class="fa-regular fa-comment-dots"></i>
-
-                </button>
-
-                <button class="orderPlacedPartnerCall"
-                        id="orderPlacedPartnerCall"
-                        aria-label="Call delivery partner">
-
-                    <i class="fa-solid fa-phone"></i>
-
-                </button>
-
-            </div>
-
+        <div class="orderCancelledId"
+             id="orderCancelledId">
         </div>
 
-        <div class="orderPlacedPartnerDivider"></div>
+        <div class="orderCancelledStatus">
+            Cancelled
+        </div>
 
     </div>
 
-    <!-- Restaurant Details -->
+    <!-- Help Button -->
 
-    <div class="orderPlacedRestaurantRow">
+    <button class="orderCancelledHelp"
+            id="orderCancelledHelp"
+            aria-label="Help">
 
-        <img class="orderPlacedRestaurantImage"
-             src="restaurant.webp"
-             alt="Restaurant">
-
-        <div class="orderPlacedRestaurantInfo">
-
-            <div class="orderPlacedInfoName"
-                 id="orderPlacedShortName">
-            </div>
-
-            <div class="orderPlacedInfoAddress"
-                 id="orderPlacedShortAddress">
-            </div>
-
-        </div>
-
-        <button class="orderPlacedRestaurantCall"
-                id="orderPlacedRestaurantCall"
-                aria-label="Call restaurant">
-
-            <i class="fa-solid fa-phone"></i>
-
-        </button>
-
-    </div>
-
-    <div class="orderPlacedDivider"></div>
-
-    <!-- Order Receipt -->
-
-    <button class="orderPlacedReceiptRow"
-            id="orderPlacedReceiptRow"
-            aria-label="View order details"
-            aria-expanded="false"
-            aria-controls="orderPlacedOrderDropdown">
-
-        <i class="fa-regular fa-file-lines
-                  orderPlacedReceiptIcon"></i>
-
-        <div class="orderPlacedReceiptInfo">
-
-            <span class="orderPlacedReceiptNumber"
-                  id="orderPlacedReceiptNumber">
-
-                Order #1024
-
-            </span>
-
-            <span class="orderPlacedItemsCount"
-                  id="orderPlacedItemsCount">
-
-                2 items
-
-            </span>
-
-        </div>
-
-        <i class="fa-solid fa-chevron-down
-                  orderPlacedReceiptArrow"></i>
+        <i class="fa-regular fa-circle-question"></i>
 
     </button>
 
-    <!-- Order Dropdown -->
+</div>
 
-    <div class="orderPlacedOrderDropdown"
-         id="orderPlacedOrderDropdown"
+<!-- ==========================
+     LOCATION SECTION
+========================== -->
+
+<div class="orderCancelledLocationSection">
+
+    <!-- Restaurant Location -->
+
+    <div class="orderCancelledLocationRow">
+
+        <!-- Bold Black Outline Icon -->
+
+        <div class="orderCancelledLocationIcon">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+
+            </svg>
+
+        </div>
+
+        <!-- Restaurant Details -->
+
+        <div class="orderCancelledLocationDetails">
+
+            <div class="orderCancelledRestaurantName"
+                 id="orderCancelledRestaurantName">
+            </div>
+
+            <div class="orderCancelledRestaurantAddress"
+                 id="orderCancelledRestaurantAddress">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Cancelled Route -->
+
+    <div class="orderCancelledRoute"
          aria-hidden="true">
 
-        <div class="orderPlacedDropdownInner">
+        <div class="orderCancelledRouteLine"></div>
 
-            <div class="orderPlacedDropdownContent">
+        <div class="orderCancelledRouteCross">
 
-                <div class="orderPlacedDateTime"
-                     id="orderPlacedDateTime">
-                </div>
+            <i class="fa-solid fa-xmark"></i>
 
-                <div class="orderPlacedOrderItems"
-                     id="orderPlacedOrderItems">
-                </div>
+        </div>
 
-                <!-- Bill Details -->
+    </div>
 
-                <div class="orderPlacedBillDetails">
+    <!-- Customer Location -->
 
-                    <div class="orderPlacedBillRow">
+    <div class="orderCancelledLocationRow">
 
-                        <span class="orderPlacedBillLabel">
-                            Items total
-                        </span>
+        <!-- Bold Black Outline Icon -->
 
-                        <span class="orderPlacedBillAmount"
-                              id="orderPlacedItemsTotal">
-                        </span>
+        <div class="orderCancelledLocationIcon">
 
-                    </div>
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
 
-                    <div class="orderPlacedBillRow">
+                <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
 
-                        <span class="orderPlacedBillLabel">
-                            Delivery fee
-                        </span>
+            </svg>
 
-                        <span class="orderPlacedBillAmount"
-                              id="orderPlacedDeliveryFee">
-                        </span>
+        </div>
 
-                    </div>
+        <!-- Customer Details -->
 
-                    <div class="orderPlacedBillRow">
+        <div class="orderCancelledLocationDetails">
 
-                        <span class="orderPlacedBillLabel">
-                            Handling fee
-                        </span>
+            <div class="orderCancelledCustomerName"
+                 id="orderCancelledCustomerName">
+            </div>
 
-                        <span class="orderPlacedBillAmount"
-                              id="orderPlacedHandlingFee">
-                        </span>
-
-                    </div>
-
-                    <div class="orderPlacedBillRow"
-                         id="orderPlacedDiscountRow"
-                         style="display:none">
-
-                        <span class="orderPlacedBillLabel">
-                            Discount
-                        </span>
-
-                        <span class="orderPlacedBillAmount"
-                              id="orderPlacedDiscount"
-                              style="color:#16a34a">
-                        </span>
-
-                    </div>
-
-                </div>
-
-                <div class="orderPlacedFinalTotal">
-
-                    <span class="orderPlacedFinalTotalLabel">
-                        Total amount
-                    </span>
-
-                    <span class="orderPlacedFinalTotalPrice"
-                          id="orderPlacedFinalTotalPrice">
-                    </span>
-
-                </div>
-
+            <div class="orderCancelledCustomerAddress"
+                 id="orderCancelledCustomerAddress">
             </div>
 
         </div>
 
     </div>
 
-    <div class="orderPlacedSecondDivider"></div>
+    <!-- Address Divider -->
 
-    <!-- Help & Support -->
+    <div class="orderCancelledAddressDivider"></div>
 
-    <button class="orderPlacedSupportRow"
-            id="orderPlacedSupportRow"
-            aria-label="Help and support">
+    <!-- Cancellation Date & Time -->
 
-        <img class="orderPlacedSupportImage"
-             src="help.webp"
-             alt="">
+    <div class="orderCancelledDateRow">
 
-        <div class="orderPlacedSupportInfo">
+        <div class="orderCancelledDateIcon">
 
-            <span class="orderPlacedSupportTitle">
-                Need help with your order?
-            </span>
-
-            <span class="orderPlacedSupportSubtitle">
-                Help &amp; Support
-            </span>
+            <i class="fa-solid fa-triangle-exclamation"></i>
 
         </div>
 
-        <i class="fa-solid fa-chevron-right
-                  orderPlacedSupportArrow"></i>
-
-    </button>
-
-    <!-- To Pay Section -->
-
-    <div class="orderPlacedPaymentSection"
-         id="orderPlacedPaymentSection"
-         hidden>
-
-        <div class="orderPlacedPaymentRow">
-
-            <span class="orderPlacedPaymentLabel">
-                To pay:
-            </span>
-
-            <span class="orderPlacedPaymentAmount"
-                  id="orderPlacedPaymentAmount">
-            </span>
-
-        </div>
-
-        <div class="orderPlacedPaymentSubtitle">
-
-            Ask your delivery partner to show the scanner.
-
-        </div>
-
-    </div>
-
-    <!-- Cancel Order -->
-
-    <div class="orderPlacedCancelSection"
-         id="orderPlacedCancelSection">
-
-        <button class="orderPlacedCancelButton"
-                id="orderPlacedCancelButton">
-
-            Cancel order
-
-        </button>
-
-    </div>
-
-</div>
-
-<!-- Cancel Confirmation Popup -->
-
-<div class="orderPlacedCancelOverlay"
-     id="orderPlacedCancelOverlay"
-     aria-hidden="true">
-
-    <div class="orderPlacedCancelPopup"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="orderPlacedCancelTitle">
-
-        <div class="orderPlacedCancelTitle"
-             id="orderPlacedCancelTitle">
-
-            Cancel your order?
-
-        </div>
-
-        <div class="orderPlacedCancelSubtitle">
-
-            Are you sure you want to cancel this order?
-
-        </div>
-
-        <div class="orderPlacedCancelActions">
-
-            <button class="orderPlacedCancelNo"
-                    id="orderPlacedCancelNo">
-
-                No
-
-            </button>
-
-            <button class="orderPlacedCancelYes"
-                    id="orderPlacedCancelYes">
-
-                Yes
-
-            </button>
-
-        </div>
-
-        <div class="orderPlacedCancelMessage"
-             id="orderPlacedCancelMessage"
-             role="status">
+        <div class="orderCancelledDateText"
+             id="orderCancelledDateText">
         </div>
 
     </div>
 
 </div>
+<div class="orderCancelledBillHeading">
+    BILL DETAILS
+</div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div class="orderCancelledBillCard">
+    <div class="orderCancelledBillItems" id="orderCancelledBillItems"></div>
+    <div class="orderCancelledBillBreakdown">
+        <div class="orderCancelledBillRow"><span>Item Total</span><span class="orderCancelledBillPrices"><span class="orderCancelledBillOld" id="ocOriginal"></span><span class="orderCancelledBillCurrent" id="ocSelling"></span></span></div>
+        <div class="orderCancelledBillRow"><span id="ocDeliveryLabel"></span><span class="orderCancelledBillPrices"><span class="orderCancelledBillOld" id="ocDeliveryOriginal"></span><span class="orderCancelledBillGreen" id="ocDelivery"></span></span></div>
+        <div class="orderCancelledBillRow"><span>Extra discount for you</span><span class="orderCancelledBillGreen" id="ocDiscount"></span></div>
+        <div class="orderCancelledBillRow"><span>Taxes</span><span id="ocTaxes"></span></div>
+    </div>
+    <div class="orderCancelledBillRow orderCancelledBillTotal"><span id="ocPayment"></span><strong>Bill Total &nbsp; <span id="ocTotal"></span></strong></div>
+</div>
+
+<div class="orderCancelledReorderFooter">
+    <button type="button" class="orderCancelledReorderButton" id="orderCancelledReorderButton">REORDER</button>
+</div>
 
 <script>
 
-/* Restaurant Data */
+/* ==========================
+   CANCELLED ORDER DATA
+========================== */
 
-const restaurantName = "Sri Venkateswara Family Restaurant";
-const restaurantAddress = "Main Road, Tanuku, Andhra Pradesh";
-const restaurantMobile = "";
+const cancelledOrderData = {
 
-/* Order Data */
+    orderId: 1024,
 
-const orderNumber = "1024";
+    restaurantName:
+        "Olio Chicken - Burgers & Chicken",
 
-let orderPlacedAt = "2026-12-04T08:15:00+05:30";
+    restaurantAddress:
+        "Osman Sagar Road - Plot No. 4, Survey No -160, Osman Sagar",
 
-let currentOrderStatus = "accepted";
+    customerName:
+        "Nandini",
 
-let orderCanCancel = true;
+    customerAddress:
+        "Hack n sleep pg, opposite SLNS pg, Kokapet, Hyderabad, Near Kokapet gram Panchayath Office",
 
-let orderItems = [
-
-    {
-        name: "Biryani",
-        qty: 2,
-        price: 100
-    }
-
-];
-
-let orderDeliveryFee = 20;
-let orderHandlingFee = 5;
-let orderDiscount = 0;
-
-/* Payment Data */
-
-let orderPaymentMethod = "cod";
-let orderPaymentStatus = "pending";
-let orderPaidAmount = 0;
-
-/* Delivery Partner Data */
-
-let deliveryPartner = {
-
-    assigned: true,
-
-    name: "Ram",
-
-    mobile: "",
-
-    image: "partner.webp",
-
-    status: "on_the_way"
+    cancelledAt:
+        "2026-11-03T11:10:00+05:30"
 
 };
 
-/* Normalize Status */
+/* ==========================
+   FORMAT CANCELLED DATE
+========================== */
 
-function orderPlacedNormalizeStatus(status) {
+function orderCancelledFormatDate(value) {
 
-    return String(status || "")
-        .trim()
-        .toLowerCase()
-        .replace(/[\s-]+/g, "_");
+    const date = new Date(value);
 
-}
-
-/* ==============================
-   NEW MESSAGE NOTIFICATION
-================================ */
-
-const orderPlacedMessageBar =
-    document.getElementById("orderPlacedMessageBar");
-
-const orderPlacedMessageText =
-    document.getElementById("orderPlacedMessageText");
-
-const orderPlacedMessageInfo =
-    document.getElementById("orderPlacedMessageInfo");
-
-const orderPlacedMessageChatNow =
-    document.getElementById("orderPlacedMessageChatNow");
-
-const orderPlacedMessageClose =
-    document.getElementById("orderPlacedMessageClose");
-
-let orderPlacedUnreadMessages = 0;
-
-/* Auto Fit Message Text */
-
-function orderPlacedFitMessageText() {
-
-    if (!orderPlacedMessageInfo.clientWidth) {
-        return;
-    }
-
-    orderPlacedMessageInfo.style.fontSize = "13px";
-
-    const lines = orderPlacedMessageInfo.querySelectorAll(
-        ".orderPlacedMessageLine"
-    );
-
-    let longestWidth = 0;
-
-    lines.forEach(function(line) {
-
-        longestWidth = Math.max(
-            longestWidth,
-            line.scrollWidth
-        );
-
-    });
-
-    const availableWidth =
-        orderPlacedMessageInfo.clientWidth;
-
-    if (longestWidth > availableWidth) {
-
-        const fittedSize = Math.floor(
-            (13 * availableWidth / longestWidth) * 100
-        ) / 100;
-
-        orderPlacedMessageInfo.style.fontSize =
-            fittedSize + "px";
-
-    }
-
-}
-
-/* Show New Message Notification */
-
-function orderPlacedShowNewMessage(count = 1) {
-
-    const numericCount = Number(count);
-
-    orderPlacedUnreadMessages = Number.isFinite(numericCount)
-        ? Math.max(0, Math.floor(numericCount))
-        : 0;
-
-    if (orderPlacedUnreadMessages === 0) {
-
-        orderPlacedMessageBar.classList.remove(
-            "isVisible"
-        );
-
-        return;
-
-    }
-
-    orderPlacedMessageText.textContent =
-
-        "You have " +
-
-        orderPlacedUnreadMessages +
-
-        (
-            orderPlacedUnreadMessages === 1
-                ? " new message"
-                : " new messages"
-        );
-
-    orderPlacedMessageBar.classList.add(
-        "isVisible"
-    );
-
-    requestAnimationFrame(
-        orderPlacedFitMessageText
-    );
-
-}
-
-/* Receive New Message */
-
-function orderPlacedReceiveMessage() {
-
-    orderPlacedShowNewMessage(
-        orderPlacedUnreadMessages + 1
-    );
-
-}
-
-/* Close Notification */
-
-orderPlacedMessageClose.addEventListener(
-    "click",
-    function () {
-
-        orderPlacedMessageBar.classList.remove(
-            "isVisible"
-        );
-
-    }
-);
-
-/* Mark Messages Read */
-
-function orderPlacedMarkMessagesRead() {
-
-    orderPlacedUnreadMessages = 0;
-
-    orderPlacedMessageBar.classList.remove(
-        "isVisible"
-    );
-
-}
-
-/* Chat Now Click */
-
-orderPlacedMessageChatNow.addEventListener(
-    "click",
-    function () {
-
-        document.getElementById(
-            "orderPlacedPartnerChat"
-        ).click();
-
-    }
-);
-
-/* Responsive Message Text */
-
-window.addEventListener(
-    "resize",
-    orderPlacedFitMessageText
-);
-
-/* Format Date & Time */
-
-function orderPlacedRenderDateTime() {
-
-    const dateElement = document.getElementById(
-        "orderPlacedDateTime"
-    );
-
-    const date = new Date(orderPlacedAt);
-
-    if (!orderPlacedAt || isNaN(date.getTime())) {
-
-        dateElement.textContent =
-            "Order placed time unavailable";
-
-        return;
-
+    if (!value || isNaN(date.getTime())) {
+        return "Cancellation time unavailable";
     }
 
     const formattedDate = date.toLocaleDateString(
@@ -1730,1123 +577,104 @@ function orderPlacedRenderDateTime() {
         }
     );
 
-    dateElement.textContent =
-
-        "Order placed on " +
-
-        formattedDate +
-
-        ", " +
-
-        formattedTime;
-
+    return "Cancelled on " +
+           formattedDate + ", " +
+           formattedTime;
 }
 
-orderPlacedRenderDateTime();
+/* ==========================
+   RENDER CANCELLED ORDER
+========================== */
 
-/* Format Price */
-
-function orderPlacedFormatPrice(amount, showSuffix = true) {
-
-    const number = Number(amount) || 0;
-
-    const formatted = number.toLocaleString(
-        "en-IN",
-        {
-            minimumFractionDigits:
-                Number.isInteger(number) ? 0 : 2,
-
-            maximumFractionDigits: 2
-        }
-    );
-
-    return '<span class="orderPlacedRupee">₹</span>'
-        + formatted
-        + (showSuffix ? '/-' : '');
-
-}
-
-/* Render Payment Section */
-
-function orderPlacedRenderPayment(finalTotal) {
-
-    const paymentSection = document.getElementById(
-        "orderPlacedPaymentSection"
-    );
-
-    const paymentAmount = document.getElementById(
-        "orderPlacedPaymentAmount"
-    );
-
-    const method = orderPlacedNormalizeStatus(
-        orderPaymentMethod
-    );
-
-    const status = orderPlacedNormalizeStatus(
-        orderPaymentStatus
-    );
-
-    const isCOD = [
-
-        "cod",
-        "cash",
-        "cash_on_delivery",
-        "pay_on_delivery"
-
-    ].includes(method);
-
-    const isPaid = [
-
-        "paid",
-        "success",
-        "completed"
-
-    ].includes(status);
-
-    const isCancelled = [
-
-        "cancelled",
-        "canceled",
-        "rejected",
-        "failed"
-
-    ].includes(
-        orderPlacedNormalizeStatus(currentOrderStatus)
-    );
-
-    const remainingAmount = Math.max(
-
-        0,
-
-        Number(finalTotal) -
-        (Number(orderPaidAmount) || 0)
-
-    );
-
-    paymentSection.hidden =
-        !isCOD ||
-        isPaid ||
-        isCancelled ||
-        remainingAmount <= 0;
-
-    paymentAmount.innerHTML = orderPlacedFormatPrice(
-        remainingAmount,
-        false
-    );
-
-}
-
-/* Render Order Details */
-
-function orderPlacedRenderOrderDetails() {
-
-    const itemsContainer = document.getElementById(
-        "orderPlacedOrderItems"
-    );
-
-    itemsContainer.replaceChildren();
-
-    let itemsTotal = 0;
-    let itemsCount = 0;
-
-    orderItems.forEach(function(item) {
-
-        const quantity = Math.max(
-            0,
-            Number(item.qty) || 0
-        );
-
-        const unitPrice = Math.max(
-            0,
-            Number(item.price) || 0
-        );
-
-        const itemTotal = unitPrice * quantity;
-
-        itemsTotal += itemTotal;
-        itemsCount += quantity;
-
-        const row = document.createElement("div");
-
-        row.className = "orderPlacedOrderItem";
-
-        const left = document.createElement("div");
-
-        left.className = "orderPlacedOrderItemLeft";
-
-        const itemName = document.createElement("span");
-
-        itemName.textContent = item.name;
-
-        const itemQty = document.createElement("span");
-
-        itemQty.className = "orderPlacedOrderItemQty";
-
-        itemQty.textContent = "x" + quantity;
-
-        left.append(itemName, itemQty);
-
-        const price = document.createElement("div");
-
-        price.className = "orderPlacedOrderItemPrice";
-
-        price.innerHTML = orderPlacedFormatPrice(
-            itemTotal
-        );
-
-        row.append(left, price);
-
-        itemsContainer.appendChild(row);
-
-    });
+function orderCancelledRender() {
 
     document.getElementById(
-        "orderPlacedItemsCount"
-    ).textContent = itemsCount +
-        (itemsCount === 1 ? " item" : " items");
-
-    document.getElementById(
-        "orderPlacedItemsTotal"
-    ).innerHTML = orderPlacedFormatPrice(
-        itemsTotal
-    );
-
-    document.getElementById(
-        "orderPlacedDeliveryFee"
-    ).innerHTML = orderPlacedFormatPrice(
-        orderDeliveryFee
-    );
-
-    document.getElementById(
-        "orderPlacedHandlingFee"
-    ).innerHTML = orderPlacedFormatPrice(
-        orderHandlingFee
-    );
-
-    document.getElementById(
-        "orderPlacedDiscountRow"
-    ).style.display = orderDiscount > 0
-        ? "flex"
-        : "none";
-
-    document.getElementById(
-        "orderPlacedDiscount"
-    ).innerHTML = "-" + orderPlacedFormatPrice(
-        orderDiscount
-    );
-
-    const finalTotal = Math.max(
-
-        0,
-
-        itemsTotal
-        + Number(orderDeliveryFee)
-        + Number(orderHandlingFee)
-        - Number(orderDiscount)
-
-    );
-
-    document.getElementById(
-        "orderPlacedFinalTotalPrice"
-    ).innerHTML = orderPlacedFormatPrice(
-        finalTotal
-    );
-
-    orderPlacedRenderPayment(finalTotal);
-
-}
-
-orderPlacedRenderOrderDetails();
-
-/* Update Payment */
-
-function orderPlacedUpdatePayment(data = {}) {
-
-    if (data.method !== undefined) {
-
-        orderPaymentMethod = data.method;
-
-    }
-
-    if (data.status !== undefined) {
-
-        orderPaymentStatus = data.status;
-
-    }
-
-    if (data.paidAmount !== undefined) {
-
-        orderPaidAmount = Math.max(
-            0,
-            Number(data.paidAmount) || 0
-        );
-
-    }
-
-    orderPlacedRenderOrderDetails();
-
-}
-
-/* Order Dropdown */
-
-const receiptButton = document.getElementById(
-    "orderPlacedReceiptRow"
-);
-
-const orderDropdown = document.getElementById(
-    "orderPlacedOrderDropdown"
-);
-
-receiptButton.addEventListener("click", function () {
-
-    const isOpen = orderDropdown.classList.toggle(
-        "isOpen"
-    );
-
-    receiptButton.classList.toggle(
-        "isOpen",
-        isOpen
-    );
-
-    receiptButton.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-    );
-
-    orderDropdown.setAttribute(
-        "aria-hidden",
-        String(!isOpen)
-    );
-
-});
-
-/* Auto Fit Partner Name */
-
-function orderPlacedFitPartnerName() {
-
-    const nameElement = document.getElementById(
-        "orderPlacedPartnerName"
-    );
-
-    if (!nameElement.clientWidth) {
-        return;
-    }
-
-    const maxFontSize = 15;
-
-    nameElement.style.fontSize = maxFontSize + "px";
-
-    const availableWidth = nameElement.clientWidth;
-
-    const textWidth = nameElement.scrollWidth;
-
-    if (textWidth > availableWidth) {
-
-        const fittedSize = Math.floor(
-
-            (maxFontSize * availableWidth / textWidth) * 100
-
-        ) / 100;
-
-        nameElement.style.fontSize = fittedSize + "px";
-
-    }
-
-}
-
-/* Partner Status Labels */
-
-function orderPlacedGetPartnerStatus(status) {
-
-    const normalizedStatus =
-        orderPlacedNormalizeStatus(status);
-
-    const statusLabels = {
-
-        assigned: "Delivery partner assigned",
-
-        accepted: "Heading to restaurant",
-
-        preparing: "Waiting at restaurant",
-
-        packed: "Waiting for pickup",
-
-        picked_up: "Order picked up",
-
-        pickedup: "Order picked up",
-
-        on_the_way: "On the way",
-
-        out_for_delivery: "On the way",
-
-        delivered: "Order delivered"
-
-    };
-
-    return statusLabels[normalizedStatus]
-        || "Delivery partner assigned";
-
-}
-
-/* Render Delivery Partner */
-
-function orderPlacedRenderPartner() {
-
-    const partnerSection = document.getElementById(
-        "orderPlacedPartnerSection"
-    );
-
-    const partnerName = String(
-        deliveryPartner.name || ""
-    ).trim();
-
-    const isAssigned = Boolean(
-        deliveryPartner.assigned && partnerName
-    );
-
-    partnerSection.classList.toggle(
-        "isVisible",
-        isAssigned
-    );
-
-    if (!isAssigned) {
-
-        orderPlacedMarkMessagesRead();
-
-        return;
-
-    }
-
-    document.getElementById(
-        "orderPlacedPartnerName"
-    ).textContent = partnerName +
-        ", I'm your delivery partner";
-
-    document.getElementById(
-        "orderPlacedPartnerStatus"
-    ).textContent = orderPlacedGetPartnerStatus(
-        deliveryPartner.status
-    );
-
-    document.getElementById(
-        "orderPlacedPartnerImage"
-    ).src = deliveryPartner.image || "partner.webp";
-
-    requestAnimationFrame(
-        orderPlacedFitPartnerName
-    );
-
-}
-
-/* Update Delivery Partner */
-
-function orderPlacedUpdatePartner(newData) {
-
-    deliveryPartner = {
-
-        ...deliveryPartner,
-
-        ...newData
-
-    };
-
-    orderPlacedRenderPartner();
-
-}
-
-orderPlacedRenderPartner();
-
-/* Resize Partner Text */
-
-const partnerResizeObserver = new ResizeObserver(() => {
-
-    orderPlacedFitPartnerName();
-
-});
-
-partnerResizeObserver.observe(
-    document.getElementById("orderPlacedPartnerInfo")
-);
-
-window.addEventListener(
-    "resize",
-    orderPlacedFitPartnerName
-);
-
-/* Partner Chat */
-
-document.getElementById(
-    "orderPlacedPartnerChat"
-).addEventListener("click", function () {
-
-    if (!deliveryPartner.assigned) {
-        return;
-    }
-
-    if (typeof window.openDeliveryPartnerChat === "function") {
-
-        window.openDeliveryPartnerChat(
-            orderNumber,
-            deliveryPartner
-        );
-
-    } else {
-
-        console.log(
-            "Open delivery partner chat:",
-            deliveryPartner.name,
-            orderNumber
-        );
-
-    }
-
-    /*
-     * Call orderPlacedMarkMessagesRead()
-     * after the actual chat has opened
-     * and messages have been marked read.
-     */
-
-});
-
-/* Partner Call */
-
-document.getElementById(
-    "orderPlacedPartnerCall"
-).addEventListener("click", function () {
-
-    if (deliveryPartner.mobile) {
-
-        window.location.href =
-            "tel:" + deliveryPartner.mobile;
-
-    } else {
-
-        alert("Delivery partner phone number unavailable");
-
-    }
-
-});
-
-/* Limit Text by Words */
-
-function orderPlacedLimitWords(text, limit) {
-
-    return String(text || "")
-        .trim()
-        .split(/\s+/)
-        .slice(0, limit)
-        .join(" ")
-        .replace(/[,;]+$/, "");
-
-}
-
-/* Restaurant Details */
-
-document.getElementById(
-    "orderPlacedFullRestaurantName"
-).textContent = restaurantName;
-
-document.getElementById(
-    "orderPlacedShortName"
-).textContent = orderPlacedLimitWords(
-    restaurantName,
-    2
-);
-
-document.getElementById(
-    "orderPlacedShortAddress"
-).textContent = orderPlacedLimitWords(
-    restaurantAddress,
-    3
-);
-
-document.getElementById(
-    "orderPlacedReceiptNumber"
-).textContent = "Order #" + orderNumber;
-
-/* Restaurant Call */
-
-document.getElementById(
-    "orderPlacedRestaurantCall"
-).addEventListener("click", function () {
-
-    if (restaurantMobile) {
-
-        window.location.href =
-            "tel:" + restaurantMobile;
-
-    } else {
-
-        alert("Restaurant phone number unavailable");
-
-    }
-
-});
-
-/* Help & Support */
-
-function orderPlacedOpenSupport() {
-
-    console.log("Help & Support:", orderNumber);
-
-    // Connect Help & Support popup here.
-
-}
-
-document.getElementById(
-    "orderPlacedSupportRow"
-).addEventListener(
-    "click",
-    orderPlacedOpenSupport
-);
-
-document.getElementById(
-    "orderPlacedTopHelp"
-).addEventListener(
-    "click",
-    orderPlacedOpenSupport
-);
-
-/* ==============================
-   CANCEL ORDER LOGIC
-================================ */
-
-const cancelSection = document.getElementById(
-    "orderPlacedCancelSection"
-);
-
-const cancelButton = document.getElementById(
-    "orderPlacedCancelButton"
-);
-
-const cancelOverlay = document.getElementById(
-    "orderPlacedCancelOverlay"
-);
-
-const cancelNo = document.getElementById(
-    "orderPlacedCancelNo"
-);
-
-const cancelYes = document.getElementById(
-    "orderPlacedCancelYes"
-);
-
-const cancelMessage = document.getElementById(
-    "orderPlacedCancelMessage"
-);
-
-let orderCancellationLoading = false;
-
-/* Check Cancellation Availability */
-
-function orderPlacedIsCancellationAllowed() {
-
-    const status = orderPlacedNormalizeStatus(
-        currentOrderStatus
-    );
-
-    const finalStatuses = [
-
-        "delivered",
-        "cancelled",
-        "canceled",
-        "rejected",
-        "failed",
-        "picked_up",
-        "pickedup",
-        "on_the_way",
-        "out_for_delivery"
-
-    ];
-
-    const partnerStatus = orderPlacedNormalizeStatus(
-        deliveryPartner.status
-    );
-
-    const deliveryStarted = deliveryPartner.assigned &&
-        [
-
-            "picked_up",
-            "pickedup",
-            "on_the_way",
-            "out_for_delivery",
-            "delivered"
-
-        ].includes(partnerStatus);
-
-    return orderCanCancel &&
-        !finalStatuses.includes(status) &&
-        !deliveryStarted;
-
-}
-
-/* Render Cancel Button */
-
-function orderPlacedRenderCancelButton() {
-
-    const status = orderPlacedNormalizeStatus(
-        currentOrderStatus
-    );
-
-    cancelSection.hidden = [
-
-        "delivered",
-        "cancelled",
-        "canceled",
-        "rejected",
-        "failed"
-
-    ].includes(status);
-
-    cancelButton.disabled = orderCancellationLoading;
-
-}
-
-orderPlacedRenderCancelButton();
-
-/* Open Confirmation Popup */
-
-function orderPlacedOpenCancelPopup() {
-
-    if (orderCancellationLoading) {
-        return;
-    }
-
-    cancelMessage.textContent = "";
-
-    const allowed = orderPlacedIsCancellationAllowed();
-
-    cancelYes.hidden = !allowed;
-
-    if (!allowed) {
-
-        cancelMessage.textContent =
-
-            "This order cannot be cancelled directly. " +
-            "Please contact Help & Support.";
-
-    }
-
-    cancelOverlay.classList.add("isOpen");
-
-    cancelOverlay.setAttribute(
-        "aria-hidden",
-        "false"
-    );
-
-    cancelNo.focus();
-
-}
-
-/* Close Confirmation Popup */
-
-function orderPlacedCloseCancelPopup() {
-
-    if (orderCancellationLoading) {
-        return;
-    }
-
-    cancelOverlay.classList.remove("isOpen");
-
-    cancelOverlay.setAttribute(
-        "aria-hidden",
-        "true"
-    );
-
-    if (!cancelSection.hidden) {
-
-        cancelButton.focus();
-
-    }
-
-}
-
-cancelButton.addEventListener(
-    "click",
-    orderPlacedOpenCancelPopup
-);
-
-cancelNo.addEventListener(
-    "click",
-    orderPlacedCloseCancelPopup
-);
-
-cancelOverlay.addEventListener("click", function(event) {
-
-    if (event.target === cancelOverlay) {
-
-        orderPlacedCloseCancelPopup();
-
-    }
-
-});
-
-document.addEventListener("keydown", function(event) {
-
-    if (
-
-        event.key === "Escape" &&
-
-        cancelOverlay.classList.contains("isOpen")
-
-    ) {
-
-        orderPlacedCloseCancelPopup();
-
-    }
-
-});
-
-/* Spinner Loading Function */
-
-function orderPlacedSetCancelLoading(isLoading) {
-
-    orderCancellationLoading = isLoading;
-
-    cancelYes.disabled = isLoading;
-
-    cancelNo.disabled = isLoading;
-
-    cancelButton.disabled = isLoading;
-
-    cancelButton.classList.toggle(
-        "isLoading",
-        isLoading
-    );
-
-    if (isLoading) {
-
-        cancelYes.innerHTML = `
-            <span class="orderPlacedCancelSpinner"
-                  aria-hidden="true"></span>
-        `;
-
-        cancelButton.innerHTML = `
-            <span class="orderPlacedCancelSpinner"
-                  aria-hidden="true"></span>
-        `;
-
-        cancelYes.setAttribute(
-            "aria-busy",
-            "true"
-        );
-
-        cancelYes.setAttribute(
-            "aria-label",
-            "Cancelling order"
-        );
-
-        cancelButton.setAttribute(
-            "aria-busy",
-            "true"
-        );
-
-        cancelButton.setAttribute(
-            "aria-label",
-            "Cancelling order"
-        );
-
-    } else {
-
-        cancelYes.textContent = "Yes";
-
-        cancelButton.textContent = "Cancel order";
-
-        cancelYes.removeAttribute("aria-busy");
-
-        cancelYes.removeAttribute("aria-label");
-
-        cancelButton.removeAttribute("aria-busy");
-
-        cancelButton.removeAttribute("aria-label");
-
-    }
-
-}
-
-/* Confirm Cancellation */
-
-cancelYes.addEventListener("click", async function () {
-
-    if (orderCancellationLoading) {
-        return;
-    }
-
-    if (!orderPlacedIsCancellationAllowed()) {
-
-        cancelMessage.textContent =
-            "Cancellation is no longer available.";
-
-        return;
-
-    }
-
-    cancelMessage.textContent = "";
-
-    orderPlacedSetCancelLoading(true);
-
-    let cancellationSuccess = false;
-
-    try {
-
-        /*
-         * Connect authenticated cancellation API.
-         * Server must verify order ownership,
-         * current status and cancellation eligibility.
-         */
-
-        if (
-            typeof window.cancelOrderOnServer !== "function"
-        ) {
-
-            throw new Error(
-                "Cancellation service is not connected."
-            );
-
-        }
-
-        const result = await window.cancelOrderOnServer(
-            orderNumber
-        );
-
-        if (!result || result.success !== true) {
-
-            throw new Error(
-
-                result?.message ||
-
-                "Unable to cancel order. Please try again."
-
-            );
-
-        }
-
-        currentOrderStatus = "cancelled";
-
-        document.getElementById(
-            "orderPlacedStatus"
-        ).textContent = "Order cancelled";
-
-        orderPlacedUpdatePartner({
-
-            assigned: false
-
-        });
-
-        orderPlacedRenderOrderDetails();
-
-        cancellationSuccess = true;
-
-    } catch (error) {
-
-        cancelMessage.textContent =
-
-            error.message || "Something went wrong.";
-
-    } finally {
-
-        orderPlacedSetCancelLoading(false);
-
-        orderPlacedRenderCancelButton();
-
-        if (cancellationSuccess) {
-
-            orderPlacedCloseCancelPopup();
-
-        }
-
-    }
-
-});
-
-/* Update Order Status */
-
-function orderPlacedUpdateStatus(status, canCancel) {
-
-    currentOrderStatus = status;
-
-    if (typeof canCancel === "boolean") {
-
-        orderCanCancel = canCancel;
-
-    }
-
-    const statusLabels = {
-
-        placed: "Order placed",
-
-        confirmed: "Order confirmed",
-
-        accepted: "Order accepted by restaurant",
-
-        preparing: "Preparing your order",
-
-        packing: "Packing your order",
-
-        packed: "Your order is packed",
-
-        ready: "Ready for pickup",
-
-        picked_up: "Order picked up",
-
-        pickedup: "Order picked up",
-
-        on_the_way: "Your order is on the way",
-
-        out_for_delivery: "Your order is on the way",
-
-        delivered: "Order delivered",
-
-        cancelled: "Order cancelled",
-
-        canceled: "Order cancelled",
-
-        rejected: "Order rejected",
-
-        failed: "Order failed"
-
-    };
-
-    const normalizedStatus =
-        orderPlacedNormalizeStatus(status);
-
-    document.getElementById(
-        "orderPlacedStatus"
+        "orderCancelledId"
     ).textContent =
+        "Order #" + cancelledOrderData.orderId;
 
-        statusLabels[normalizedStatus] ||
+    document.getElementById(
+        "orderCancelledRestaurantName"
+    ).textContent =
+        cancelledOrderData.restaurantName;
 
-        "Order status unavailable";
+    document.getElementById(
+        "orderCancelledRestaurantAddress"
+    ).textContent =
+        cancelledOrderData.restaurantAddress;
 
-    if (
+    document.getElementById(
+        "orderCancelledCustomerName"
+    ).textContent =
+        cancelledOrderData.customerName;
 
-        ["cancelled", "canceled", "rejected", "failed"]
+    document.getElementById(
+        "orderCancelledCustomerAddress"
+    ).textContent =
+        cancelledOrderData.customerAddress;
 
-        .includes(normalizedStatus)
-
-    ) {
-
-        orderPlacedUpdatePartner({
-
-            assigned: false
-
-        });
-
-    }
-
-    orderPlacedRenderCancelButton();
-
-    orderPlacedRenderOrderDetails();
+    document.getElementById(
+        "orderCancelledDateText"
+    ).textContent =
+        orderCancelledFormatDate(
+            cancelledOrderData.cancelledAt
+        );
 
 }
 
-/* ==============================
-   MAP
-================================ */
+orderCancelledRender();
 
-const restaurantLat = 16.7540;
+/* ==========================
+   HELP BUTTON
+========================== */
 
-const restaurantLng = 81.6810;
+document.getElementById(
+    "orderCancelledHelp"
+).addEventListener("click", function() {
 
-const orderMap = L.map("orderPlacedMap", {
-
-    zoomControl: false,
-
-    scrollWheelZoom: false
-
-}).setView([restaurantLat, restaurantLng], 15);
-
-L.tileLayer(
-
-    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-
-    {
-
-        maxZoom: 19,
-
-        attribution: "&copy; OpenStreetMap contributors"
-
-    }
-
-).addTo(orderMap);
-
-L.marker([
-
-    restaurantLat,
-
-    restaurantLng
-
-]).addTo(orderMap);
-
-/* Expand / Compress Map */
-
-const mapWrapper = document.getElementById(
-    "orderPlacedMapWrapper"
-);
-
-const mapExpandButton = document.getElementById(
-    "orderPlacedMapExpand"
-);
-
-const mapExpandIcon = mapExpandButton.querySelector("i");
-
-mapExpandButton.addEventListener("click", function () {
-
-    const isExpanded = mapWrapper.classList.toggle(
-        "isExpanded"
-    );
-
-    mapExpandIcon.className = isExpanded
-
-        ? "fa-solid fa-down-left-and-up-right-to-center"
-
-        : "fa-solid fa-up-right-and-down-left-from-center";
-
-    mapExpandButton.setAttribute(
-
-        "aria-expanded",
-
-        String(isExpanded)
-
-    );
-
-    mapExpandButton.setAttribute(
-
-        "aria-label",
-
-        isExpanded ? "Compress map" : "Expand map"
-
-    );
+    console.log("Open Help & Support");
 
 });
 
-/* Automatically Resize Map */
 
-const mapResizeObserver = new ResizeObserver(() => {
-
-    orderMap.invalidateSize({
-
-        pan: false
-
+// Sample bill data; replace with actual order values when integrating.
+const cancelledBillData = {
+    items: [{name:"Crispy Chicken Burger", qty:2, originalPrice:269, sellingPrice:149, isVeg:false}],
+    distanceKm:3.1, originalDeliveryFee:26, deliveryFee:0,
+    discount:40, taxes:14.90, paymentMethod:"Cash"
+};
+function renderCancelledBill() {
+    const b = cancelledBillData;
+    const money = n => "₹" + Number(n).toFixed(Number.isInteger(n) ? 0 : 2);
+    const set = (id, value) => document.getElementById(id).textContent = value;
+    const list = document.getElementById("orderCancelledBillItems");
+    list.replaceChildren();
+    b.items.forEach(item => {
+        const row = document.createElement("div"); row.className = "orderCancelledBillRow";
+        const left = document.createElement("div"); left.className = "orderCancelledBillItem";
+        const mark = document.createElement("span"); mark.className = "orderCancelledFoodMark " + (item.isVeg ? "veg" : "nonveg");
+        mark.setAttribute("role", "img"); mark.setAttribute("aria-label", item.isVeg ? "Vegetarian" : "Non-vegetarian");
+        const name = document.createElement("span"); name.textContent = item.name + " x " + item.qty;
+        const price = document.createElement("span"); price.textContent = money(item.originalPrice * item.qty);
+        left.append(mark, name); row.append(left, price); list.append(row);
     });
-
+    const original = b.items.reduce((sum,i)=>sum+i.originalPrice*i.qty,0);
+    const selling = b.items.reduce((sum,i)=>sum+i.sellingPrice*i.qty,0);
+    set("ocOriginal", original !== selling ? money(original) : ""); set("ocSelling", money(selling));
+    set("ocDeliveryLabel", "Delivery Fee | " + b.distanceKm + " kms");
+    set("ocDeliveryOriginal", b.originalDeliveryFee !== b.deliveryFee ? money(b.originalDeliveryFee) : "");
+    set("ocDelivery", b.deliveryFee === 0 ? "FREE" : money(b.deliveryFee));
+    set("ocDiscount", "-" + money(b.discount)); set("ocTaxes", "₹" + b.taxes.toFixed(2));
+    set("ocPayment", "Paid Via " + b.paymentMethod);
+    set("ocTotal", money(Math.round(selling+b.deliveryFee-b.discount+b.taxes)));
+}
+renderCancelledBill();
+// Integration hook: connect this event to the actual cart flow.
+document.getElementById("orderCancelledReorderButton").addEventListener("click", function () {
+    window.dispatchEvent(new CustomEvent("foodnati:reorder", {
+        detail: { orderId: cancelledOrderData.orderId, items: cancelledBillData.items }
+    }));
 });
-
-mapResizeObserver.observe(
-    document.getElementById("orderPlacedMap")
-);
-
-/* ==============================
-   DEMO NEW MESSAGE
-================================ */
-
-/*
- * Testing purpose only.
- * Remove this line after connecting
- * actual realtime message data.
- */
-
-orderPlacedShowNewMessage(1);
 
 </script>
 
