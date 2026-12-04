@@ -3,3070 +3,572 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MITHAI</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Righteous&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
-   
-   
-/* MITHAI FRESH PISTACHIO GREEN */
-
-.mithai-safe-space,
-.mithai-header,
-.mithai-search-section {
-    background: #C8E6B8 !important;
-}
-
-
-   
-/* =====================================
-   MITHAI SEARCH — SAME SIZE + NO ZOOM
-===================================== */
-
-.mithai-search-box {
-    overflow: hidden;
-}
-
-/* Actual 16px prevents iOS focus zoom */
-.mithai-search-input {
-    font-size: 16px !important;
-
-    /* Visually appears as 14px */
-    transform: scale(0.875);
-    transform-origin: left center;
-
-    /* Compensate for scaling */
-    flex: 0 0 auto;
-    width: 114.2857%;
-    min-width: 0;
-
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
-
-    -webkit-appearance: none;
-}
-
-/* Focus should not change size */
-.mithai-search-input:focus {
-    font-size: 16px !important;
-    transform: scale(0.875);
-    outline: none !important;
-    box-shadow: none !important;
-}
-
-/* Small screens — same visual size */
-@media (max-width: 380px) {
-    .mithai-search-input {
-        font-size: 16px !important;
-        transform: scale(0.8125);
-        width: 123.0769%;
-    }
-}
-
-:root {
-  --pink: #E82B65;
-  --navy: #17243B;
-}
-
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html, body {
-  width: 100%;
-  min-height: 100%;
-  background: #ffffff;
-}
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont,
-               "Segoe UI", sans-serif;
-  color: var(--navy);
-}
-
-/* 45PX TOP WHITE SPACE */
-.mithai-safe-space {
-  display: block;
-  width: 100%;
-  height: 45px;
-  min-height: 45px;
-  background: #ffffff;
-  flex-shrink: 0;
-}
-
-/* TOP HEADER */
-.mithai-header {
-  width: 100%;
-  min-height: 68px;
-  padding: 12px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #ffffff;
-}
-
-/* LEFT LOCATION */
-.mithai-location {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 1;
-  min-width: 0;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* GREEN LOCATION ICON */
-.mithai-location-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #008535;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.mithai-location-icon svg {
-  width: 19px;
-  height: 19px;
-  display: block;
-  fill: #ffffff;
-}
-
-.mithai-location-details {
-  flex: 1;
-  min-width: 0;
-}
-
-.mithai-location-title {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--navy);
-  font-size: 15px;
-  font-weight: 750;
-}
-
-.mithai-location-title span {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.mithai-location-address {
-  margin-top: 4px;
-  color: #808895;
-  font-size: 12px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.mithai-arrow {
-  color: var(--pink);
-  flex-shrink: 0;
-}
-
-/* RIGHT MENU */
-.mithai-menu {
-  width: 34px;
-  height: 34px;
-  border: none;
-  background: transparent;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  flex-shrink: 0;
-  margin-left: 12px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.mithai-menu .line {
-  height: 3px;
-  background: #000000;
-  border-radius: 5px;
-  display: block;
-}
-
-.mithai-menu .line:first-child,
-.mithai-menu .line:last-child {
-  width: 20px;
-}
-
-.mithai-menu .line:nth-child(2) {
-  width: 12px;
-}
-
-.mithai-menu:active {
-  transform: scale(.95);
-}
-
-/* ============================
-   SEARCH + ORDER NOW
-============================ */
-
-.mithai-search-section {
-  width: 100%;
-  padding: 4px 18px 15px;
-  background: #ffffff;
-
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-/* SEARCH BOX */
-.mithai-search-box {
-  flex: 1;
-  min-width: 0;
-  width: auto;
-  height: 48px;
-
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  padding: 0 12px;
-
-  background: #f7f7f9;
-  border: 1px solid #eeeeF1;
-  border-radius: 12px;
-
-  box-shadow: none;
-  transition: none;
-}
-
-/* REMOVE ACTIVE / FOCUS EFFECT */
-.mithai-search-box:focus,
-.mithai-search-box:focus-within,
-.mithai-search-box:active {
-  background: #f7f7f9 !important;
-  border: 1px solid #eeeeF1 !important;
-  box-shadow: none !important;
-  outline: none !important;
-}
-
-/* SEARCH ICON */
-.mithai-search-icon {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  color: var(--pink);
-}
-
-/* SEARCH INPUT */
-.mithai-search-input {
-  width: 100%;
-  min-width: 0;
-  flex: 1;
-
-  border: none;
-  outline: none;
-  background: transparent;
-
-  color: var(--navy);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 400;
-
-  box-shadow: none;
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-/* INPUT FOCUS */
-.mithai-search-input:focus,
-.mithai-search-input:active {
-  outline: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
-}
-
-/* PLACEHOLDER */
-.mithai-search-input::placeholder {
-  color: #9b9da6;
-  opacity: 1;
-}
-
-/* HIDE NATIVE SEARCH CLEAR ICON */
-.mithai-search-input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-}
-
-/* CUSTOM CLEAR BUTTON */
-
-/* MITHAI SEARCH X — PERFECT CENTER FIX */
-
-.mithai-search-clear {
-    display: none;
-    width: 24px;
-    height: 24px;
-    min-width: 24px;
-    min-height: 24px;
-    padding: 0 !important;
-
-    align-items: center;
-    justify-content: center;
-
-    border: none;
-    border-radius: 50%;
-    background: #e9e9ed;
-    color: #555b66;
-
-    font-size: 0;
-    line-height: 0;
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-.mithai-search-clear::before {
-    content: "×";
-    display: block;
-    font-size: 19px;
-    font-weight: 400;
-    line-height: 1;
-    transform: translateY(1px);
-}
-/* ============================
-   BLACK ORDER NOW BUTTON
-============================ */
-
-
-/* SEARCH + ORDER NOW */
-.mithai-search-section {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-
-  /* RIGHT EDGE KI TOUCH */
-  padding: 4px 0 15px 18px;
-  background: #ffffff;
-}
-
-/* SEARCH BAR */
-.mithai-search-box {
-  flex: 1;
-  min-width: 0;
-  height: 48px;
-}
-
-/* ORDER NOW - EDGE CONNECTED */
-.mithai-order-now {
-  flex-shrink: 0;
-  height: 48px;
-  padding: 0 18px;
-
-  background: #E82B65;
-  color: #ffffff;
-
-  border: none;
-  border-radius: 24px 0 0 24px;
-
-  font-size: 11px;
-  font-weight: 800;
-  white-space: nowrap;
-
-  cursor: pointer;
-  outline: none;
-  box-shadow: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.mithai-order-now:focus,
-.mithai-order-now:active {
-  background: #E82B65;
-  color: #ffffff;
-  outline: none;
-  box-shadow: none;
-  transform: none;
-}
-
-/* SMALL SCREENS */
-@media (max-width: 380px) {
-  .mithai-search-section {
-    padding: 4px 0 15px 15px;
-    gap: 5px;
-  }
-}
-
-
-/* SMALL MOBILE */
-@media (max-width: 380px) {
-  .mithai-header {
-    padding: 12px 15px;
-  }
-
-  .mithai-search-section {
-    padding: 4px 15px 15px;
-    gap: 5px;
-  }
-
-  .mithai-search-input {
-    font-size: 13px;
-  }
-
-  .mithai-order-now {
-    padding: 0 9px;
-    font-size: 10px;
-  }
-}
-
-.snack-banner {
-  width: 100%;
-  height: 130px;
-  position: relative;
-  overflow: hidden;
-  background: #C8E6B8;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* LEFT & RIGHT IMAGES */
-.snack-left,
-.snack-right {
-  position: absolute;
-  bottom: 0;
-  width: 160px;
-  height: 165px;
-  object-fit: contain;
-  z-index: 3;
-}
-
-.snack-left {
-  left: 0;
-  object-position: bottom left;
-}
-
-.snack-right {
-  right: 0;
-  object-position: bottom right;
-}
-
-/* TEXT AREA */
-.snack-text-area {
-  position: relative;
-  width: 100%;
-  height: 150px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 2;
-  pointer-events: none;
-}
-
-/* BOTH SCREENS */
-.snack-screen {
-  position: absolute;
-  width: 100%;
-  text-align: center;
-}
-
-/* FIRST SCREEN */
-.snack-screen-one {
-  animation: firstSlide 9s infinite;
-}
-
-/* BEND / TILT */
-.snack-content {
-  transform: rotate(-3deg);
-}
-
-.snack-small {
-  font-family: 'Fredoka', sans-serif;
-  font-weight: 700;
-  font-size: 19px;
-  letter-spacing: 4px;
-  color: #27663c;
-  margin-bottom: 3px;
-}
-
-/* 3D TITLE */
-.snack-title {
-  font-family: 'Luckiest Guy', cursive;
-  font-size: clamp(32px, 5vw, 62px);
-  line-height: 1.05;
-  letter-spacing: 2px;
-  color: #f8ff8c;
-  -webkit-text-stroke: 2px #18532b;
-
-  text-shadow:
-    2px 2px 0 #18532b,
-    4px 4px 0 #18532b,
-    6px 6px 0 #18532b,
-    8px 8px 0 #0b3519,
-    10px 12px 12px rgba(0,0,0,.2);
-}
-
-.snack-title .line {
-  display: block;
-  white-space: nowrap;
-}
-
-/* LETTER ZOOM */
-.snack-title .letter {
-  display: inline-block;
-  opacity: 0;
-  transform: scale(0);
-  animation: letterZoom 9s infinite;
-}
-
-/* SECOND SCREEN */
-.snack-screen-two {
-  opacity: 0;
-  transform: translateY(100px);
-  animation: secondSlide 9s infinite;
-}
-
-.offer-content {
-  transform: rotate(-3deg);
-}
-
-.offer-small {
-  font-family: 'Fredoka', sans-serif;
-  font-weight: 700;
-  font-size: 22px;
-  color: #27663c;
-}
-
-.offer-title {
-  font-family: 'Luckiest Guy', cursive;
-  font-size: clamp(28px, 4.5vw, 52px);
-  line-height: 1.15;
-  color: #f8ff8c;
-  -webkit-text-stroke: 2px #18532b;
-
-  text-shadow:
-    2px 2px 0 #18532b,
-    4px 4px 0 #18532b,
-    6px 6px 0 #0b3519,
-    8px 9px 10px rgba(0,0,0,.18);
-}
-
-/* LETTER ZOOM */
-@keyframes letterZoom {
-  0%, 2% {
-    opacity: 0;
-    transform: scale(0);
-  }
-  5%, 48% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  55%, 100% {
-    opacity: 0;
-    transform: scale(1);
-  }
-}
-
-/* FIRST SCREEN SLIDE UP */
-@keyframes firstSlide {
-  0%, 48% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  58%, 100% {
-    opacity: 0;
-    transform: translateY(-120px);
-  }
-}
-
-/* SECOND SCREEN */
-@keyframes secondSlide {
-  0%, 50% {
-    opacity: 0;
-    transform: translateY(100px);
-  }
-  62%, 90% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-120px);
-  }
-}
-
-/* MOBILE */
-@media(max-width:700px) {
-  .snack-banner {
-    height: 120px;
-  }
-
-  .snack-left,
-  .snack-right {
-    width: 108px;
-    height: 120px;
-  }
-
-  .snack-text-area {
-    height: 130px;
-  }
-
-  .snack-content,
-  .offer-content {
-    transform: rotate(-3deg) scale(.88);
-  }
-
-  .snack-small {
-    font-size: 12px;
-    letter-spacing: 2px;
-  }
-
-  .snack-title {
-    font-size: 29px;
-    -webkit-text-stroke: 1.2px #18532b;
-    text-shadow:
-      2px 2px 0 #18532b,
-      3px 3px 0 #18532b,
-      5px 5px 0 #0b3519;
-  }
-
-  .offer-small {
-    font-size: 14px;
-  }
-
-  .offer-title {
-    font-size: 27px;
-    -webkit-text-stroke: 1.2px #18532b;
-    text-shadow:
-      2px 2px 0 #18532b,
-      3px 3px 0 #18532b,
-      5px 5px 0 #0b3519;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .snack-screen-one,
-  .snack-screen-two,
-  .snack-title .letter {
-    animation: none !important;
-  }
-  .snack-title .letter {
-    opacity: 1;
-    transform: none;
-  }
-  .snack-screen-two {
-    display: none;
-  }
-}
-   .snack-breaking-bar {
-  width: 100%;
-  height: 35px;
-  background: #080808;
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.snack-breaking-track {
-  display: flex;
-  width: max-content;
-  align-items: center;
-
-  /* LEFT TO RIGHT */
-  animation: snackBreakingScroll 18s linear infinite;
-}
-
-.snack-breaking-group {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 35px;
-  padding-right: 35px;
-  white-space: nowrap;
-}
-
-.snack-breaking-text {
-  color: #ffffff;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.snack-breaking-star {
-  color: #C8E6B8;
-  font-size: 15px;
-}
-
-/* LEFT TO RIGHT MOVEMENT */
-@keyframes snackBreakingScroll {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-/* ==============================
-   MOBILE RESPONSIVE
-============================== */
-@media(max-width:700px) {
-  .snack-banner {
-    height: 150px;
-  }
-
-  .snack-left,
-  .snack-right {
-    width: 108px;
-    height: 120px;
-  }
-
-  .snack-text-area {
-    height: 130px;
-  }
-
-  .snack-content,
-  .offer-content {
-    transform: rotate(-3deg) scale(.88);
-  }
-
-  .snack-small {
-    font-size: 12px;
-    letter-spacing: 2px;
-  }
-
-  .snack-title {
-    font-size: 29px;
-    -webkit-text-stroke: 1.2px #18532b;
-    text-shadow:
-      2px 2px 0 #18532b,
-      3px 3px 0 #18532b,
-      5px 5px 0 #0b3519;
-  }
-
-  .offer-small {
-    font-size: 14px;
-  }
-
-  .offer-title {
-    font-size: 27px;
-    -webkit-text-stroke: 1.2px #18532b;
-    text-shadow:
-      2px 2px 0 #18532b,
-      3px 3px 0 #18532b,
-      5px 5px 0 #0b3519;
-  }
-
-  .snack-breaking-bar {
-    height: 30px;
-  }
-
-  .snack-breaking-text {
-    font-size: 11px;
-  }
-
-  .snack-breaking-group {
-    gap: 22px;
-    padding-right: 22px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .snack-screen-one,
-  .snack-screen-two,
-  .snack-title .letter,
-  .snack-breaking-track {
-    animation: none !important;
-  }
-
-  .snack-title .letter {
-    opacity: 1;
-    transform: none;
-  }
-
-  .snack-screen-two {
-    display: none;
-  }
-
-  .snack-breaking-track {
-    transform: none;
-  }
-}
-
-/* MITHAI BOTTOM NAVIGATION */
-
-body {
-  padding-bottom: calc(62px + env(safe-area-inset-bottom));
-}
-
-.mithai-bottom-nav {
-  position: fixed;
-  
-  left: 0;
-  width: 100%;
-   bottom: 0;
-  height: calc(70px + env(safe-area-inset-bottom));
-  padding: 4px 10px calc(18px + env(safe-area-inset-bottom));
-
-  background: #ffffff;
-  border-top: 1px solid #eeeeee;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  z-index: 99999;
-}
-
-.mithai-nav-item {
-  flex: 1;
-  height: 48px;
-  border: none;
-  background: transparent;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  cursor: pointer;
-  color: #777777;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.mithai-nav-item img {
-  width: 23px;
-  height: 23px;
-  object-fit: contain;
-}
-
-.mithai-nav-item span {
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.mithai-nav-item.active {
-  color: #008535;
-}
-
-/* =====================================
-   MITHAI LAST NAV - CUSTOM IMAGE
-===================================== */
-
-/* =====================================
-   MITHAI LAST NAV - CUSTOM IMAGE
-===================================== */
-
-.mithai-special-nav {
-    position: relative;
-    overflow: visible !important;
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    cursor: pointer;
+    box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
 }
 
-/* LAST IMAGE */
-.mithai-special-nav img {
-    width: 48px !important;
-    height: 48px !important;
-
-    max-width: none !important;
-    object-fit: contain !important;
-
-    /* LITTLE UP */
-    transform: translateY(-3px) !important;
-
-    transition: transform 0.2s ease;
+body {
+    margin: 0;
+    background: #ffffff;
+    font-family: Arial, sans-serif;
 }
 
-/* CLICK EFFECT */
-.mithai-special-nav:active img {
-    transform: translateY(-3px) scale(0.95) !important;
+/* Sticky Green Header */
+
+.orderPlacedHeader {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: #16a34a;
+    color: #ffffff;
 }
 
-/* MOBILE */
-@media (max-width: 380px) {
-    .mithai-special-nav img {
-        width: 45px !important;
-        height: 45px !important;
-    }
+.orderPlacedTopBar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 38px 16px 12px;
 }
 
-.snack-heading {
-  display: block;
-  width: max-content;
-  max-width: none;
-  margin-top: 20px;
-  margin-left: 20px;
-  padding: 0;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 26px;
-  font-weight: 700;
-  color: #ff59ae;
-  white-space: nowrap;
-  line-height: 1.2;
-  letter-spacing: -1px;
-  overflow: visible;
+.orderPlacedBack,
+.orderPlacedHelp {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 21px;
+    cursor: pointer;
+    padding: 0;
 }
 
-.snack-heading .special-a {
-  font-family: 'Righteous', sans-serif;
-  font-size: 28px;
-  color: #ffd338;
+.orderPlacedRestaurantName {
+    flex: 1;
+    min-width: 0;
+    max-width: 190px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 21px;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
-.snack-heading .price {
-  color: #ff59ae;
-  font-size: 26px;
+/* Order Status */
+
+.orderPlacedStatus {
+    width: 100%;
+    padding: 6px 12px 12px;
+    text-align: center;
+    white-space: nowrap;
+    font-family: Arial, sans-serif;
+    font-size: clamp(9px, calc(6vw - 3px), 25px);
+    font-weight: 800;
+    line-height: 1.4;
+    color: #ffffff;
 }
 
-.snack-subheading {
-  margin-top: 4px;
-  margin-left: 20px;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  color: #cd3232;
-  letter-spacing: 0.2px;
+/* Map Wrapper */
+
+.orderPlacedMapWrapper {
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    isolation: isolate;
 }
 
-/* MITHAI LOGIN FULL-SCREEN OVERLAY (NO REDIRECT) */
-
-
-/* FREE DELIVERY + PRODUCT IMAGE CART — ABOVE BOTTOM NAV */
-.deliveryCartRow {
-  position: fixed;
-  left: 16px; right: 16px;
-  bottom: calc(84px + env(safe-area-inset-bottom));
-  display: flex; align-items: stretch; gap: 8px;
-  z-index: 99998;
-}
-.deliveryCartRow .deliveryFloatBar {
-  position: relative; left: auto; right: auto; bottom: auto;
-  flex: 1; min-width: 0; min-height: 65px;
-  padding: 12px 16px; background: #087f5b;
-  display: flex; align-items: center;
-  border-radius: 16px; overflow: hidden;
-  box-shadow: 0 5px 20px rgba(0,0,0,.12);
-}
-.deliveryIcon {
-  position: relative; width: 34px; height: 34px; border-radius: 50%;
-  background: rgba(255,255,255,.12); display: flex;
-  align-items: center; justify-content: center;
-  margin-right: 15px; flex-shrink: 0;
-}
-.deliveryIcon i { color: #fff; font-size: 15px; }
-.freeProgressRing { position: absolute; inset: -5px; width: 44px; height: 44px; transform: rotate(-90deg); }
-.freeProgressRing circle { fill: none; stroke-width: 4; }
-.ringBg { stroke: rgba(255,255,255,.16); }
-.ringFill { stroke: #fff; stroke-linecap: round; stroke-dasharray: 94.25; stroke-dashoffset: 94.25; transition: stroke-dashoffset .35s ease; }
-.deliveryText { flex: 1; min-width: 0; overflow: hidden; }
-.deliveryTitle { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.15; }
-.deliverySub {
-  margin-top: 3px;
-  font-size: 11px;
-  font-weight: 500;
-  color: rgba(255,255,255,.78);
-  line-height: 1.2;
-  white-space: nowrap;
-  text-overflow: clip;
-}
-.deliveryText { overflow: hidden; }
-.deliverySub.is-marquee {
-  display: inline-block;
-  max-width: none;
-  animation: deliverySubMarquee 7s ease-in-out infinite alternate;
-}
-@keyframes deliverySubMarquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-1 * (100% - 100px))); }
-}
-.pinkCartBar {
-  width: 115px; flex: 0 0 115px; min-height: 65px;
-  padding: 8px; background: #E82B65; color: #fff;
-  border: none; border-radius: 16px; display: flex;
-  align-items: center; justify-content: center; gap: 9px;
-  cursor: pointer; box-shadow: 0 5px 20px rgba(0,0,0,.12);
-  -webkit-tap-highlight-color: transparent;
-}
-.pinkCartBar:active { opacity: .9; }
-/* Hide pink cart until at least one item is added */
-.pinkCartBar.is-hidden { display: none !important; }
-.pinkCartImageBox {
-  position: relative;
-  width: 49px;
-  height: 46px;
-  flex-shrink: 0;
-  overflow: hidden;
-  border-radius: 10px;
-  background: rgba(255,255,255,.96);
-  border: 1px solid rgba(255,255,255,.75);
-  box-shadow: 0 1px 3px rgba(0,0,0,.12);
-}
-.pinkCartProductImage {
-  position: absolute;
-  inset: 2px;
-  width: calc(100% - 4px);
-  height: calc(100% - 4px);
-  object-fit: contain;
-  border-radius: 6px;
-}
-.cartImageExit { animation: cartSlideUp .35s ease forwards; }
-.cartImageEnter { animation: cartSlideIn .35s ease forwards; }
-@keyframes cartSlideUp { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-100%); opacity: 0; } }
-@keyframes cartSlideIn { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-.pinkCartText { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; white-space: nowrap; }
-.pinkCartTitle { font-family: Arial,sans-serif; font-size: 15px; font-weight: 800; line-height: 1.1; }
-.pinkCartCount { font-family: Arial,sans-serif; font-size: 11px; font-weight: 600; line-height: 1.2; }
-@media(max-width:380px) {
-  .deliveryCartRow { left: 10px; right: 10px; gap: 6px; }
-  .deliveryCartRow .deliveryFloatBar { padding: 10px; }
-  .deliveryIcon { margin-right: 12px; }
-  .deliveryTitle { font-size: 12px; }
-  .deliverySub { font-size: 10px; }
-  .pinkCartBar { width: 98px; flex-basis: 98px; gap: 6px; padding: 6px; }
-  .pinkCartImageBox { width: 36px; height: 40px; border-radius: 8px; }
-  .pinkCartTitle { font-size: 14px; }
-  .pinkCartCount { font-size: 10px; }
-}
-body { padding-bottom: calc(155px + env(safe-area-inset-bottom)); }
-
-
-
-/* TICKER TEXT: ALWAYS ONE LINE, RESPONSIVE FONT */
-.snack-breaking-text {
-  display: inline-block;
-  flex: 0 0 auto;
-  white-space: nowrap !important;
-  font-size: clamp(9px, 2.8vw, 13px) !important;
-  letter-spacing: clamp(0px, 0.2vw, 1px);
-}
-.mithai-logout-btn {
-  width: calc(100% - 32px);
-  margin: 5px 16px 30px;
-  padding: 17px 18px;
-  background: #ffffff;
-  border: 1px solid #e6e8ed;
-  border-radius: 14px;
-  cursor: pointer;
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  color: #111820;
-  text-align: center;
+#orderPlacedMap {
+    width: 100%;
+    height: 55vh;
+    height: 55dvh;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: #e9ede5;
+    z-index: 1;
+    transition: height 0.35s ease;
 }
 
-.mithai-logout-btn:active {
-  background: #f5f6f8;
-}
-.czJtgCatSection{
-  width:100%;
-  padding:0 8px;
+.orderPlacedMapWrapper.isExpanded #orderPlacedMap {
+    height: 80vh;
+    height: 80dvh;
 }
 
+/* Map Expand Button */
 
-/* =========================
-   FIRST ROW
-========================= */
-
-.czJtgTopRow{
-  width:100%;
-
-  display:flex;
-  align-items:flex-start;
-
-  gap:8px;
+.orderPlacedMapExpand {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #17243B;
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 
+/* White Map Fading */
 
-/* =========================
-   COMMON SMALL CARD
-========================= */
+.orderPlacedMapFade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 45%;
+    z-index: 2;
+    pointer-events: none;
 
-.czJtgSmallCard{
-  position:relative;
-
-  height:110px;
-
-  padding:5px 5px 8px;
-
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:flex-end;
-
-  overflow:visible;
-
-  background:
-    linear-gradient(
-      160deg,
-      #ffffff 0%,
-      #fffafb 55%,
-      #fff0f4 100%
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.15) 20%,
+        rgba(255, 255, 255, 0.45) 45%,
+        rgba(255, 255, 255, 0.85) 75%,
+        #ffffff 100%
     );
-
-  border:1px solid rgba(70,45,60,.05);
-
-  border-radius:14px;
-
-  box-shadow:
-    0 2px 8px rgba(55,35,45,.04);
 }
 
-
-/* =========================
-   SNACKS
-========================= */
-
-.czJtgSnacksCard{
-  width:32%;
-  min-width:105px;
+#orderPlacedMap .leaflet-bottom {
+    bottom: 110px;
 }
 
+/* Rounded Content Box - Pushed Up */
 
-/* SMALL CARD IMAGE */
+.orderPlacedContentBox {
+    position: relative;
+    z-index: 10;
+    width: calc(100% - 24px);
+    min-height: 200px;
 
-.czJtgSmallCard img{
-  position:absolute;
+    margin: -90px auto 16px;
 
-  width:115%;
-  height:100px;
-
-  top:-18px;
-  left:50%;
-
-  transform:translateX(-50%);
-
-  object-fit:contain;
-
-  z-index:2;
+    padding: 18px 16px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.10);
 }
 
+/* Restaurant Details */
 
-/* CARD TEXT */
-
-.czJtgSmallCard h3{
-  position:relative;
-
-  z-index:3;
-
-  margin:0;
-
-  color:#111;
-
-  font-size:12px;
-  font-weight:800;
-
-  line-height:1;
-
-  text-align:center;
-
-  white-space:nowrap;
+.orderPlacedRestaurantRow {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-
-/* =========================
-   CHOCOLATE CARD
-========================= */
-
-.czJtgChocolateCard{
-  position:relative;
-
-  flex:1;
-  min-width:0;
-
-  height:110px;
-
-  overflow:hidden;
-
-  border-radius:14px;
-
-  border:1px solid rgba(125,65,30,.06);
-
-  background:
-    radial-gradient(
-      circle at 88% 20%,
-      rgba(255,180,125,.48),
-      transparent 43%
-    ),
-    linear-gradient(
-      135deg,
-      #fffdf9 0%,
-      #fff0e5 52%,
-      #ffd4bc 100%
-    );
-
-  box-shadow:
-    0 2px 8px rgba(70,40,25,.04);
+.orderPlacedRestaurantImage {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #f3f4f6;
 }
 
-
-/* =========================
-   CHOCOLATE TEXT
-========================= */
-
-.czJtgChocolateText{
-  position:absolute;
-
-  left:10px;
-  top:0;
-
-  width:65%;
-  height:100%;
-
-  z-index:6;
-
-  display:flex;
-  flex-direction:column;
-
-  align-items:flex-start;
-  justify-content:center;
+.orderPlacedRestaurantInfo {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
 }
 
+/* Restaurant Name - 2 Words */
 
-.czJtgChocolateText h2{
-  margin:0;
-
-  color:#963d19;
-
-  font-family:
-    "DM Serif Display",
-    Georgia,
-    serif;
-
-  font-size:32px;
-
-  font-weight:400;
-  font-style:italic;
-
-  line-height:.88;
-
-  letter-spacing:-1.3px;
-
-  white-space:nowrap;
+.orderPlacedInfoName {
+    width: 100%;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 19px;
+    color: #17243B;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
 }
 
+/* Restaurant Address - 3 Words */
 
-.czJtgChocolateText p{
-  margin:11px 0 0;
-
-  color:#21130e;
-
-  font-family:
-    "Manrope",
-    Arial,
-    sans-serif;
-
-  font-size:13.5px;
-
-  font-weight:800;
-
-  line-height:1;
-
-  letter-spacing:-.7px;
-
-  white-space:nowrap;
+.orderPlacedInfoAddress {
+    width: 100%;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 17px;
+    color: #777777;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
 }
 
+/* Restaurant Call Button */
 
-/* =========================
-   CHOCOLATE RIGHT
-========================= */
-
-.czJtgChocolateRight{
-  position:absolute;
-
-  right:0;
-  top:0;
-
-  width:42%;
-  height:100%;
-
-  z-index:4;
-
-  overflow:hidden;
+.orderPlacedRestaurantCall {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: #f5f5f5;
+    color: #ef4444;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease;
 }
 
-
-/* =========================
-   CHOCOLATE SLIDER
-========================= */
-
-.czJtgChocoSlider{
-  position:absolute;
-
-  right:-3px;
-  bottom:22px;
-
-  width:105px;
-  height:82px;
-
-  z-index:3;
-
-  overflow:hidden;
-
-  transform:
-    rotate(-14deg)
-    scale(1.08);
-
-  transform-origin:center;
+.orderPlacedRestaurantCall:active {
+    transform: scale(0.92);
 }
 
+/* Divider Line */
 
-.czJtgChocoTrack{
-  width:200%;
-  height:100%;
-
-  display:flex;
-
-  animation:
-    czJtgChocoSlide 5s
-    ease-in-out
-    infinite;
+.orderPlacedDivider {
+    width: 100%;
+    height: 1px;
+    background: #e8e8e8;
+    margin: 16px 0 0;
 }
 
+/* Order Receipt Row */
 
-.czJtgChocoSlide{
-  position:relative !important;
-
-  flex:0 0 50%;
-
-  width:50% !important;
-  height:100% !important;
-
-  top:auto !important;
-  left:auto !important;
-
-  transform:none !important;
-
-  object-fit:contain;
-
-  display:block;
+.orderPlacedReceiptRow {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 2px 16px 10px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
 }
 
+/* Receipt Icon */
 
-/* =========================
-   SLIDE ANIMATION
-========================= */
-
-@keyframes czJtgChocoSlide{
-
-  0%,
-  40%{
-    transform:translateX(0);
-  }
-
-  50%,
-  90%{
-    transform:translateX(-50%);
-  }
-
-  100%{
-    transform:translateX(0);
-  }
-
+.orderPlacedReceiptIcon {
+    width: 21px;
+    flex-shrink: 0;
+    font-size: 21px;
+    text-align: center;
+    color: #17243B;
 }
 
+/* Order Number */
 
-/* =========================
-   CHOCO BITES
-========================= */
-
-.czJtgChocoBites{
-  position:absolute;
-
-  right:7px;
-  bottom:6px;
-
-  z-index:8;
-
-  padding:5px 9px;
-
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-
-  background:rgba(255,255,255,.94);
-
-  border:
-    1px solid rgba(120,62,30,.08);
-
-  border-radius:8px;
-
-  color:#813813;
-
-  font-size:8px;
-  font-weight:800;
-
-  line-height:1;
-
-  white-space:nowrap;
-
-  box-shadow:
-    0 2px 5px rgba(80,40,20,.06);
+.orderPlacedReceiptNumber {
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #17243B;
+    white-space: nowrap;
+    overflow: hidden;
 }
 
+/* Right Arrow */
 
-/* =========================
-   SECOND ROW
-========================= */
-
-.czJtgBottomRow{
-  width:100%;
-
-  /* FIRST ROW -> SECOND ROW */
-  margin-top:40px;
-
-  /* SECOND ROW -> NEXT SECTION
-     GAP INCREASED */
-  margin-bottom:32px;
-
-  display:grid;
-
-  grid-template-columns:
-    repeat(3,minmax(0,1fr));
-
-  gap:8px;
-}
-
-
-/* =========================
-   BOTTOM CARD IMAGES
-========================= */
-
-.czJtgBottomRow .czJtgSmallCard img{
-  width:112%;
-  height:100px;
-
-  top:-18px;
-}
-
-
-/* =========================
-   MOBILE
-========================= */
-
-@media(max-width:360px){
-
-  .czJtgCatSection{
-    padding:0 6px;
-  }
-
-
-  .czJtgTopRow{
-    gap:6px;
-  }
-
-
-  .czJtgSnacksCard{
-    min-width:96px;
-  }
-
-
-  .czJtgSmallCard{
-    height:105px;
-  }
-
-
-  .czJtgSmallCard h3{
-    font-size:11px;
-  }
-
-
-  /* CHOCOLATE */
-
-  .czJtgChocolateCard{
-    height:105px;
-  }
-
-
-  .czJtgChocolateText{
-    left:8px;
-    width:65%;
-  }
-
-
-  .czJtgChocolateText h2{
-    font-size:28px;
-  }
-
-
-  .czJtgChocolateText p{
-    margin-top:9px;
-
-    font-size:11px;
-
-    letter-spacing:-.6px;
-  }
-
-
-  .czJtgChocolateRight{
-    width:41%;
-  }
-
-
-  .czJtgChocoSlider{
-    width:92px;
-    height:76px;
-
-    right:-5px;
-    bottom:22px;
-  }
-
-
-  .czJtgChocoBites{
-    right:5px;
-    bottom:6px;
-
-    padding:4px 7px;
-
-    font-size:7px;
-  }
-
-
-  /* SECOND ROW */
-
-  .czJtgBottomRow{
-    margin-top:40px;
-
-    /* NEXT SECTION GAP */
-    margin-bottom:32px;
-
-    gap:6px;
-  }
-
-
-  .czJtgBottomRow .czJtgSmallCard img{
-    width:112%;
-    height:94px;
-
-    top:-16px;
-  }
-
+.orderPlacedReceiptArrow {
+    flex-shrink: 0;
+    font-size: 15px;
+    color: #17243B;
 }
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="productcard.css">
-<link rel="stylesheet" href="login.css">
-
-
-
 </head>
 
 <body>
 
-<!-- 45PX TOP SPACE -->
-<div class="mithai-safe-space"
-     aria-hidden="true"></div>
+<!-- Sticky Green Header -->
 
-<!-- MITHAI HEADER -->
-<header class="mithai-header">
+<div class="orderPlacedHeader">
 
-  <!-- LEFT LOCATION -->
-  <div class="mithai-location"
-       onclick="changeLocation()"
-       role="button"
-       tabindex="0"
-       onkeydown="if(event.key==='Enter')changeLocation()">
+    <div class="orderPlacedTopBar">
 
-    <div class="mithai-location-icon">
-      <svg viewBox="0 0 24 24"
-           xmlns="http://www.w3.org/2000/svg"
-           aria-hidden="true">
-        <path d="M20.6 3.4a1.4 1.4 0 0 0-1.5-.3L3.9 9.5a1.4 1.4 0 0 0 .2 2.7l6.2 1.6 1.6 6.2a1.4 1.4 0 0 0 2.7.2l6.4-15.2a1.4 1.4 0 0 0-.4-1.6Z"/>
-      </svg>
-    </div>
+        <button class="orderPlacedBack"
+                aria-label="Go back"
+                onclick="history.back()">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
 
-    <div class="mithai-location-details">
-
-      <div class="mithai-location-title">
-        <span id="locationName">
-          Select location
-        </span>
-
-        <svg class="mithai-arrow"
-             width="15"
-             height="15"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2.5"
-             stroke-linecap="round"
-             stroke-linejoin="round">
-          <path d="m6 9 6 6 6-6"/>
-        </svg>
-      </div>
-
-      <div class="mithai-location-address"
-           id="locationAddress">
-        Choose your delivery address
-      </div>
-
-    </div>
-  </div>
-
-  <!-- RIGHT BLACK MENU -->
-  <button class="mithai-menu"
-          onclick="openMenu()"
-          aria-label="Open menu">
-    <span class="line"></span>
-    <span class="line"></span>
-    <span class="line"></span>
-  </button>
-
-</header>
-
-<!-- ============================
-     SEARCH BAR BELOW HEADER
-============================ -->
-<section class="mithai-search-section">
-
-  <div class="mithai-search-box">
-
-    <svg class="mithai-search-icon"
-         viewBox="0 0 24 24"
-         fill="none"
-         stroke="currentColor"
-         stroke-width="2"
-         stroke-linecap="round"
-         stroke-linejoin="round"
-         aria-hidden="true">
-      <circle cx="10.8"
-              cy="10.8"
-              r="7.3"/>
-      <path d="m16.2 16.2 5 5"/>
-    </svg>
-
-    <input
-      type="search"
-      id="mithaiSearchInput"
-      class="mithai-search-input"
-      placeholder="Search for your favourite snacks..."
-      autocomplete="off"
-      enterkeyhint="search"
-      aria-label="Search snacks"
-    >
-
-
-<button
-  id="mithaiSearchClear"
-  class="mithai-search-clear"
-  type="button"
-  aria-label="Clear search">
-</button>
-
-
-  </div>
-<button
-  type="button"
-  class="mithai-order-now"
-  id="mithaiOrderNowBtn">
-  ORDER NOW
-</button>
-</section>
-<div class="snack-banner">
-
-  <img src="1.webp" class="snack-left" alt="Left snack">
-
-  <div class="snack-text-area">
-
-    <!-- FIRST SCREEN -->
-    <div class="snack-screen snack-screen-one">
-      <div class="snack-content">
-        <div class="snack-small">GRAB YOUR</div>
-        <div class="snack-title" id="animatedSnackTitle">
-          <span class="line">FAVOURITE</span>
-          <span class="line">SNACKS!</span>
+        <div class="orderPlacedRestaurantName"
+             id="orderPlacedFullRestaurantName">
+            Sri Venkateswara Family Restaurant
         </div>
-      </div>
+
+        <button class="orderPlacedHelp"
+                aria-label="Help">
+            <i class="fa-regular fa-circle-question"></i>
+        </button>
+
     </div>
 
-    <!-- SECOND SCREEN -->
-    <div class="snack-screen snack-screen-two">
-      <div class="offer-content">
-        <div class="offer-small">SHOP FOR ₹250 OR ABOVE</div>
-        <div class="offer-title">GET FREE DELIVERY!</div>
-      </div>
+    <div class="orderPlacedStatus">
+        Order accepted by restaurant
     </div>
-
-  </div>
-
-  <img src="2.webp" class="snack-right" alt="Right snack">
 
 </div>
-<div class="snack-breaking-bar">
-  <div class="snack-breaking-track">
 
-    <!-- FIRST GROUP -->
-    <div class="snack-breaking-group">
-      <span class="snack-breaking-text">
-        GRAB YOUR FAVOURITE SNACKS!
-      </span>
-      <span class="snack-breaking-star">✦</span>
+<!-- Map -->
 
-      <span class="snack-breaking-text">
-        SHOP FOR ₹250 OR ABOVE & GET FREE DELIVERY
-      </span>
-      <span class="snack-breaking-star">✦</span>
+<div class="orderPlacedMapWrapper"
+     id="orderPlacedMapWrapper">
 
-      <span class="snack-breaking-text">
-        FRESH SNACKS • HAPPY MOMENTS
-      </span>
-      <span class="snack-breaking-star">✦</span>
-    </div>
+    <div id="orderPlacedMap"></div>
 
-    <!-- DUPLICATE FOR CONTINUOUS SCROLL -->
-    <div class="snack-breaking-group" aria-hidden="true">
-      <span class="snack-breaking-text">
-        GRAB YOUR FAVOURITE SNACKS!
-      </span>
-      <span class="snack-breaking-star">✦</span>
+    <button class="orderPlacedMapExpand"
+            id="orderPlacedMapExpand"
+            aria-label="Expand map"
+            aria-expanded="false">
 
-      <span class="snack-breaking-text">
-        SHOP FOR ₹250 OR ABOVE & GET FREE DELIVERY
-      </span>
-      <span class="snack-breaking-star">✦</span>
+        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
 
-      <span class="snack-breaking-text">
-        FRESH SNACKS • HAPPY MOMENTS
-      </span>
-      <span class="snack-breaking-star">✦</span>
-    </div>
+    </button>
 
-  </div>
+    <div class="orderPlacedMapFade"></div>
+
 </div>
 
+<!-- Rounded Content Box -->
 
-<div class="snack-heading">SN<span class="special-a">A</span>CKS</div>
-<div class="snack-subheading">
- Something Tasty Awaits
-</div>
+<div class="orderPlacedContentBox">
 
-<div id="mithaiProductOne" class="mithai-products-grid"></div>
+    <!-- Restaurant Details -->
 
+    <div class="orderPlacedRestaurantRow">
 
-<!-- SNACKS AND BITES HEADING -->
-<h2 class="mithai-section-heading">Snacks and Bites</h2>
+        <img class="orderPlacedRestaurantImage"
+             src="restaurant.webp"
+             alt="Restaurant">
 
-<style>
-.mithai-section-heading {
-  margin: 20px 16px 12px;
-  padding: 0;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  color: #17243B;
-  text-align: left;
-  line-height: 1.3;
-}
+        <div class="orderPlacedRestaurantInfo">
 
-/* MOBILE RESPONSIVE */
-@media (max-width: 480px) {
-  .mithai-section-heading {
-    font-size: 22px;
-  }
-}
-</style>
+            <div class="orderPlacedInfoName"
+                 id="orderPlacedShortName">
+            </div>
 
-<section class="czJtgCatSection">
-
-
-  <!-- FIRST ROW -->
-
-  <div class="czJtgTopRow">
-
-
-    <!-- SNACKS -->
-
-    <a
-      href="javascript:void(0)"
-      class="czJtgSmallCard czJtgSnacksCard"
-      onclick="openCategory('fresh', 'Lays')"
-    >
-
-      <img
-        src="lays.webp"
-        alt="Snacks"
-      >
-
-      <h3>Lays</h3>
-
-    </a>
-
-
-
-    <!-- CHOCOLATES -->
-
-    <a
-      href="javascript:void(0)"
-      class="czJtgChocolateCard"
-      onclick="openCategory('fresh', 'Chocolates')"
-    >
-
-
-      <div class="czJtgChocolateText">
-
-        <h2>Chocolates</h2>
-
-        <p>Find products you'll love</p>
-
-      </div>
-
-
-      <div class="czJtgChocolateRight">
-
-
-        <!-- 2 IMAGE SLIDER -->
-
-        <div class="czJtgChocoSlider">
-
-          <div class="czJtgChocoTrack">
-
-
-            <!-- IMAGE 1 -->
-
-            <img
-              class="czJtgChocoSlide"
-              src="choco.webp"
-              alt="Chocolate 1"
-            >
-
-
-            <!-- IMAGE 2 -->
-
-            <img
-              class="czJtgChocoSlide"
-              src="choco2.webp"
-              alt="Chocolate 2"
-            >
-
-
-          </div>
+            <div class="orderPlacedInfoAddress"
+                 id="orderPlacedShortAddress">
+            </div>
 
         </div>
 
+        <button class="orderPlacedRestaurantCall"
+                id="orderPlacedRestaurantCall"
+                aria-label="Call restaurant">
 
-        <span class="czJtgChocoBites">
-          Choco Bites
+            <i class="fa-solid fa-phone"></i>
+
+        </button>
+
+    </div>
+
+    <!-- Divider Line -->
+
+    <div class="orderPlacedDivider"></div>
+
+    <!-- Order Receipt Row -->
+
+    <button class="orderPlacedReceiptRow"
+            id="orderPlacedReceiptRow"
+            aria-label="View order details">
+
+        <i class="fa-regular fa-file-lines orderPlacedReceiptIcon"></i>
+
+        <span class="orderPlacedReceiptNumber"
+              id="orderPlacedReceiptNumber">
+            Order #1024
         </span>
 
+        <i class="fa-solid fa-chevron-right orderPlacedReceiptArrow"></i>
 
-      </div>
+    </button>
 
-
-    </a>
-
-
-  </div>
-
-
-
-
-</section>
-
-
-
-
-
-<div class="mithai-center-banner">
-  <img
-    src="low.webp"
-    alt="MITHAI Snacks"
-    class="mithai-center-image"
-  >
-</div>
-
-
-<!-- FSSAI DETAILS -->
-<div class="mithai-fssai">
-  <img
-    src="fssai.png"
-    alt="FSSAI"
-    class="mithai-fssai-logo"
-  >
-
-  <span class="mithai-fssai-number">
-    Lic. No. 20126102001096
-  </span>
-</div>
-
-<!-- MITHAI FULL WIDTH IMAGE -->
-<div class="mithai-last-banner">
-  <img src="bottom.png" alt="MITHAI" class="mithai-last-image">
-</div>
-
-
-
-
-
-
-
-
-
-<!-- MITHAI LOGIN: SAME PAGE, NO REDIRECT -->
-
-
-<!-- MITHAI LOGIN - SAME PAGE, NO REDIRECT -->
-<section id="mithaiLoginOverlay"
-         role="dialog"
-         aria-modal="true"
-         aria-label="MITHAI mobile login"
-         aria-hidden="true">
-
-  <!-- BACK BUTTON -->
-  <button type="button"
-          class="login-back-btn"
-          onclick="mithaiLoginBack()"
-          aria-label="Go back">
-    <svg viewBox="0 0 24 24">
-      <path d="M15 18L9 12L15 6"
-            stroke-linecap="round"
-            stroke-linejoin="round"/>
-    </svg>
-  </button>
-
-  <!-- MITHAI BRAND -->
-  <div class="login-brand-heading">
-    <div class="login-brand-title">MITHAI</div>
-    <div class="login-brand-tagline">Foods in Minutes</div>
-  </div>
-
-  <!-- CENTER IMAGE -->
-  <div class="login-image-area">
-    <img src="subbu.webp"
-         class="login-center-image"
-         alt="MITHAI">
-  </div>
-
-  <!-- BOTTOM LOGIN BOX -->
-  <div class="login-bottom-box">
-
-    <!-- STEP 1: MOBILE NUMBER -->
-    <form id="loginForm" class="mithai-login-step">
-
-      <p class="login-subtitle">
-        Enter your mobile number to continue
-      </p>
-
-      <div class="mobile-input-box">
-        <span class="country-code">+91</span>
-
-        <input type="tel"
-               inputmode="numeric"
-               autocomplete="tel-national"
-               maxlength="10"
-               id="mobileNumber"
-               class="mobile-input"
-               placeholder="Mobile number"
-               required>
-      </div>
-
-      <div class="login-error"
-           id="loginError"
-           role="alert"></div>
-
-      <p class="login-terms">
-        By continuing, you agree to our
-        <a href="terms.html">Terms of Service</a>
-        and
-        <a href="privacy.html">Privacy Policy</a>
-      </p>
-
-      <button class="login-next-btn" type="submit">
-        Next
-      </button>
-
-    </form>
-
-    <!-- STEP 2: NAME - NEW USERS ONLY -->
-    <form id="mithaiNameForm"
-          class="mithai-login-step"
-          style="display:none;">
-
-      <p class="login-subtitle">
-        Enter your name
-      </p>
-
-      <div class="mobile-input-box">
-        <input type="text"
-               id="mithaiUserName"
-               class="mobile-input"
-               placeholder="Enter your name"
-               autocomplete="name"
-               maxlength="60"
-               required>
-      </div>
-
-      <div class="login-error"
-           id="mithaiNameError"
-           role="alert"></div>
-
-      <button class="login-next-btn" type="submit">
-        Continue
-      </button>
-
-    </form>
-
-    <!-- STEP 3: OTP -->
-    <form id="mithaiOtpForm"
-          class="mithai-login-step"
-          style="display:none;">
-
-      <p class="login-subtitle">
-        Verify your mobile number
-      </p>
-
-      <p class="mithai-step-description">
-        Enter the 6-digit OTP for
-        <strong id="mithaiOtpMobile"></strong>
-      </p>
-
-      <div class="mobile-input-box">
-        <input type="tel"
-               inputmode="numeric"
-               autocomplete="one-time-code"
-               maxlength="6"
-               id="mithaiOtpInput"
-               class="mobile-input"
-               placeholder="Enter 6-digit OTP"
-               required>
-      </div>
-
-      <div class="login-error"
-           id="mithaiOtpError"
-           role="alert"></div>
-
-      <button class="login-next-btn" type="submit">
-        Verify
-      </button>
-
-    </form>
-
-  </div>
-</section>
-<div id="mithaiProfilePage">
-
-<!-- HEADER -->
-<header class="mithai-profile-header">
-  <button
-    type="button"
-    class="mithai-profile-back"
-    onclick="window.history.back()"
-    aria-label="Go back"
-  >
-    <svg viewBox="0 0 24 24">
-      <path d="M15 18L9 12L15 6"/>
-    </svg>
-  </button>
-
-  <h1 class="mithai-profile-title">Profile</h1>
-</header>
-
-<!-- PROFILE DETAILS -->
-<div class="mithai-profile-details">
-
-  <div class="mithai-profile-avatar">
-    <svg
-      viewBox="-4 -4 72 72"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <circle cx="32" cy="23" r="14"/>
-      <path d="M5 64c2-18 13-27 27-27s25 9 27 27z"/>
-    </svg>
-  </div>
-
-  <div class="mithai-profile-info">
-    <div class="mithai-profile-name" id="profileName">
-      Your Name
-    </div>
-
-    <div class="mithai-profile-phone" id="profilePhone">
-      +91 00000 00000
-    </div>
-  </div>
+    <!-- Next Content Here -->
 
 </div>
 
-<!-- THREE PROFILE BOXES -->
-<div class="mithai-profile-quick-actions">
-
-  <!-- YOUR ORDERS -->
-  <button
-    class="mithai-profile-action"
-    type="button"
-    onclick="window.location.href='orders.html'"
-  >
-    <svg viewBox="0 0 24 24">
-      <rect x="3" y="7" width="18" height="14" rx="3"/>
-      <path d="M8 7V5a4 4 0 0 1 8 0v2"/>
-    </svg>
-    <span>Your<br>Orders</span>
-  </button>
-
-  <!-- HELP & SUPPORT -->
-  <button
-    class="mithai-profile-action"
-    type="button"
-    onclick="window.location.href='support.html'"
-  >
-    <svg viewBox="0 0 24 24">
-      <path d="M4 5h13a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H9l-5 3v-5a4 4 0 0 1-3-4V9a4 4 0 0 1 3-4Z"/>
-      <path d="M7 12h.01M12 12h.01M17 12h.01"/>
-    </svg>
-    <span>Help &amp;<br>Support</span>
-  </button>
-
-  <!-- YOUR WISHLIST -->
-  <button
-    class="mithai-profile-action"
-    type="button"
-    onclick="window.location.href='wishlist.html'"
-  >
-    <svg viewBox="0 0 24 24">
-      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
-    </svg>
-    <span>Your<br>Wishlist</span>
-  </button>
-
-</div>
-<!-- THREE BOXES END -->
-
-<!-- YOUR INFORMATION HEADING -->
-<h2 class="mithai-info-heading">
-  Your Information
-</h2>
-
-<!-- YOUR INFORMATION OPTIONS -->
-<div class="mithai-info-box">
-
-  <!-- REFER & EARN -->
-  <button class="mithai-info-item" type="button">
-    <svg class="mithai-info-icon" viewBox="0 0 24 24">
-      <rect x="3" y="8" width="18" height="13" rx="2"/>
-      <path d="M12 8v13M3 12h18"/>
-      <path d="M12 8C7 8 5 6 6 4s5-1 6 4ZM12 8c5 0 7-2 6-4s-5-1-6 4Z"/>
-    </svg>
-    <span class="mithai-info-text">Refer &amp; Earn</span>
-    <svg class="mithai-info-arrow" viewBox="0 0 24 24">
-      <path d="m9 18 6-6-6-6"/>
-    </svg>
-  </button>
-
-  <!-- YOUR REFUNDS -->
-  <button class="mithai-info-item" type="button">
-    <svg class="mithai-info-icon" viewBox="0 0 24 24">
-      <path d="M3 11a9 9 0 1 1 2.5 6.2"/>
-      <path d="M3 4v7h7"/>
-      <path d="M12 7v10M15 9h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9"/>
-    </svg>
-    <span class="mithai-info-text">Your Refunds</span>
-    <svg class="mithai-info-arrow" viewBox="0 0 24 24">
-      <path d="m9 18 6-6-6-6"/>
-    </svg>
-  </button>
-
-  <!-- YOUR WISHLIST -->
-  <button class="mithai-info-item" type="button">
-    <svg class="mithai-info-icon" viewBox="0 0 24 24">
-      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
-    </svg>
-    <span class="mithai-info-text">Your Wishlist</span>
-    <svg class="mithai-info-arrow" viewBox="0 0 24 24">
-      <path d="m9 18 6-6-6-6"/>
-    </svg>
-  </button>
-
-  <!-- HELP & SUPPORT -->
-  <button class="mithai-info-item" type="button">
-    <svg class="mithai-info-icon" viewBox="0 0 24 24">
-      <path d="M4 12a8 8 0 0 1 16 0"/>
-      <rect x="2" y="11" width="4" height="7" rx="2"/>
-      <rect x="18" y="11" width="4" height="7" rx="2"/>
-      <path d="M20 18a5 5 0 0 1-5 4h-3"/>
-    </svg>
-    <span class="mithai-info-text">Help &amp; Support</span>
-    <svg class="mithai-info-arrow" viewBox="0 0 24 24">
-      <path d="m9 18 6-6-6-6"/>
-    </svg>
-  </button>
-
-  <!-- SAVED ADDRESSES -->
-  <button class="mithai-info-item" type="button">
-    <svg class="mithai-info-icon" viewBox="0 0 24 24">
-      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
-      <circle cx="12" cy="10" r="2.5"/>
-    </svg>
-    <span class="mithai-info-text">Saved Addresses</span>
-    <svg class="mithai-info-arrow" viewBox="0 0 24 24">
-      <path d="m9 18 6-6-6-6"/>
-    </svg>
-  </button>
-
-<!-- EDIT PROFILE -->
-<button
-  class="mithai-info-item"
-  type="button"
-  onclick="window.location.href='edit-profile.html'"
->
-  <svg class="mithai-info-icon" viewBox="0 0 24 24">
-    <circle cx="12" cy="8" r="4"/>
-    <path d="M4 21c0-4.5 3.5-7 8-7 1.5 0 2.8.3 4 1"/>
-    <path d="m16 19 4-4 2 2-4 4-3 1z"/>
-  </svg>
-
-  <span class="mithai-info-text">Edit Profile</span>
-
-  <svg class="mithai-info-arrow" viewBox="0 0 24 24">
-    <path d="m9 18 6-6-6-6"/>
-  </svg>
-</button>
-
-</div>
-
-<!-- OTHER INFORMATION HEADING -->
-<h2 class="mithai-info-heading">
-  Other Information
-</h2>
-
-<!-- OTHER INFORMATION BOX -->
-<div class="mithai-info-box">
-
-  <!-- SUGGEST PRODUCTS -->
-
-<button class="mithai-info-item" type="button">
-  <svg class="mithai-info-icon" viewBox="0 0 24 24">
-    <path d="m12 2 3.1 6.3 7 1-5.1 5 .9 7-5.9-3.3-5.9 3.3.9-7-5.1-5 7-1z"/>
-  </svg>
-
-  <span class="mithai-info-text">Suggest Products</span>
-
-  <svg class="mithai-info-arrow" viewBox="0 0 24 24">
-    <path d="m9 18 6-6-6-6"/>
-  </svg>
-</button>
-
-
-  <!-- NOTIFICATIONS -->
-  <button class="mithai-info-item" type="button">
-    <svg class="mithai-info-icon" viewBox="0 0 24 24">
-      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-      <path d="M10 21h4"/>
-    </svg>
-
-    <span class="mithai-info-text">
-      Notifications
-    </span>
-
-    <svg class="mithai-info-arrow" viewBox="0 0 24 24">
-      <path d="m9 18 6-6-6-6"/>
-    </svg>
-  </button>
-
-  <!-- GENERAL INFO -->
-  <button class="mithai-info-item" type="button">
-    <svg class="mithai-info-icon" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9"/>
-      <path d="M12 11v6"/>
-      <path d="M12 7h.01"/>
-    </svg>
-
-    <span class="mithai-info-text">
-      General Info
-    </span>
-
-    <svg class="mithai-info-arrow" viewBox="0 0 24 24">
-      <path d="m9 18 6-6-6-6"/>
-    </svg>
-  </button>
-
-</div>
-
-
-
-<button class="mithai-logout-btn" type="button">
-  Log Out
-</button>
-</div>
-
-
-
-
-
-<!-- FREE DELIVERY + PINK PRODUCT CART -->
-<div class="deliveryCartRow">
-  <div class="deliveryFloatBar" id="mithaiFreeDeliveryBar" aria-live="polite">
-    <div class="deliveryIcon">
-      <i class="fa-solid fa-person-biking" aria-hidden="true"></i>
-      <svg class="freeProgressRing" viewBox="0 0 36 36" aria-hidden="true">
-        <circle class="ringBg" cx="18" cy="18" r="15"></circle>
-        <circle class="ringFill" id="freeDeliveryRing" cx="18" cy="18" r="15"></circle>
-      </svg>
-    </div>
-    <div class="deliveryText">
-      <div class="deliveryTitle">Popular around your area</div>
-      <div class="deliverySub">Shop for ₹200 to unlock free delivery</div>
-    </div>
-  </div>
-  <button class="pinkCartBar is-hidden" id="mithaiPinkCartBar" type="button" onclick="openMithaiCart()" aria-label="Open cart" aria-hidden="true">
-    <div class="pinkCartImageBox" id="pinkCartImageBox" aria-hidden="true"></div>
-    <div class="pinkCartText">
-      <span class="pinkCartTitle">Cart</span>
-      <span class="pinkCartCount" id="pinkCartCount">0 items</span>
-    </div>
-  </button>
-</div>
-
-<!-- MITHAI BOTTOM NAV -->
-
-<nav class="mithai-bottom-nav">
-
-  <button class="mithai-nav-item active"
-          onclick="mithaiSwitchTab(this, 'home')">
-    <img src="home.png" alt="">
-    <span>Home</span>
-  </button>
-
-  <button class="mithai-nav-item"
-          onclick="mithaiSwitchTab(this, 'explore')">
-    <img src="exp.png" alt="">
-    <span>Explore</span>
-  </button>
-
-  <button class="mithai-nav-item"
-          onclick="mithaiSwitchTab(this, 'ratings')">
-    <img src="rating.png" alt="">
-    <span>Ratings</span>
-  </button>
-
-<!-- LAST BIG IMAGE NAV -->
-<button class="mithai-nav-item mithai-special-nav"
-        onclick="mithaiSwitchTab(this, 'custom')">
-  <img src="promo.webp" alt="Special">
-</button>
-
-</nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="login.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
-const SUPABASE_URL = "https://gnnyyszoukepgyexuhyd.supabase.co";
-const SUPABASE_KEY = "sb_publishable_NPHZVqReCWUjiusftCXcfQ_v6dQshQJ";
 
-try {
-  if (!window.supabase?.createClient) {
-    throw new Error("Supabase library not loaded");
-  }
+/* Restaurant Details */
 
-  window.mithaiSupabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+const restaurantName = "Sri Venkateswara Family Restaurant";
+const restaurantAddress = "Main Road, Tanuku, Andhra Pradesh";
+const restaurantMobile = "";
+const orderNumber = "1024";
 
-  console.log("✅ MITHAI Supabase Client Initialized");
+/* Limit Text by Words */
 
-  fetch(`${SUPABASE_URL}/auth/v1/health`, {
-    headers: {
-      apikey: SUPABASE_KEY
-    }
-  })
-  .then(async response => {
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
+function orderPlacedLimitWords(text, limit) {
 
-    console.log("✅ MITHAI Supabase Server Reachable");
-  })
-  .catch(error => {
-    console.error("❌ Supabase Health Check Failed:", error);
-  });
+    return String(text || "")
+        .trim()
+        .split(/\s+/)
+        .slice(0, limit)
+        .join(" ")
+        .replace(/[,;]+$/, "");
 
-} catch (error) {
-  console.error("❌ Supabase Initialization Failed:", error);
 }
 
-/* ============================
-   MITHAI LOCATION BRIDGE
-============================ */
+/* Full Name in Top Header */
 
-const locationNameEl =
-  document.getElementById("locationName");
+document.getElementById(
+    "orderPlacedFullRestaurantName"
+).textContent = restaurantName;
 
-const locationAddressEl =
-  document.getElementById("locationAddress");
+/* Restaurant Name - Only 2 Words */
 
-/* DISPLAY LOCATION */
-function updateMithaiLocation(location) {
-  if (!location) return;
+document.getElementById(
+    "orderPlacedShortName"
+).textContent = orderPlacedLimitWords(
+    restaurantName,
+    2
+);
 
-  const address =
-    String(location.address || "").trim();
+/* Restaurant Address - Only 3 Words */
 
-  const name = address
-    .split(",")
-    .map(part => part.trim())
-    .find(Boolean) || "Your location";
+document.getElementById(
+    "orderPlacedShortAddress"
+).textContent = orderPlacedLimitWords(
+    restaurantAddress,
+    3
+);
 
-  locationNameEl.textContent = name;
-  locationAddressEl.textContent =
-    address || "Delivery location selected";
-}
+/* Order Number */
 
-/* SAVE LOCATION */
-function saveMithaiLocation(location) {
-  try {
-    if (location.latitude != null &&
-        Number.isFinite(Number(location.latitude))) {
-      localStorage.setItem(
-        "mithaiUserLat",
-        String(location.latitude)
-      );
+document.getElementById(
+    "orderPlacedReceiptNumber"
+).textContent = "Order #" + orderNumber;
+
+/* Map */
+
+const restaurantLat = 16.7540;
+const restaurantLng = 81.6810;
+
+const orderMap = L.map("orderPlacedMap", {
+    zoomControl: false,
+    scrollWheelZoom: false
+}).setView([restaurantLat, restaurantLng], 15);
+
+L.tileLayer(
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
     }
+).addTo(orderMap);
 
-    if (location.longitude != null &&
-        Number.isFinite(Number(location.longitude))) {
-      localStorage.setItem(
-        "mithaiUserLon",
-        String(location.longitude)
-      );
-    }
+L.marker([
+    restaurantLat,
+    restaurantLng
+]).addTo(orderMap);
 
-    localStorage.setItem(
-      "mithaiUserAddress",
-      location.address || ""
+/* Expand / Compress Map */
+
+const mapWrapper = document.getElementById(
+    "orderPlacedMapWrapper"
+);
+
+const mapExpandButton = document.getElementById(
+    "orderPlacedMapExpand"
+);
+
+const mapExpandIcon = mapExpandButton.querySelector("i");
+
+mapExpandButton.addEventListener("click", function () {
+
+    const isExpanded = mapWrapper.classList.toggle(
+        "isExpanded"
     );
-  } catch (error) {
-    console.log("Location storage unavailable");
-  }
-}
 
-/* RECEIVE LOCATION FROM SWIFT */
-window.onAppLocationReceived = function(location) {
-  if (typeof location === "string") {
-    try { location = JSON.parse(location); } catch (_) { return; }
-  }
-  if (!location || typeof location !== "object") return;
+    mapExpandIcon.className = isExpanded
+        ? "fa-solid fa-down-left-and-up-right-to-center"
+        : "fa-solid fa-up-right-and-down-left-from-center";
 
-  window.APP_LOCATION = location;
-  saveMithaiLocation(location);
-  updateMithaiLocation(location);
+    mapExpandButton.setAttribute(
+        "aria-expanded",
+        String(isExpanded)
+    );
 
-  if (!String(location.address || "").trim()) {
-    reverseGeocodeMithaiLocation(location);
-  }
-};
+    mapExpandButton.setAttribute(
+        "aria-label",
+        isExpanded ? "Compress map" : "Expand map"
+    );
 
-/* OPTIONAL REVERSE GEOCODING */
-function reverseGeocodeMithaiLocation(location) {
-  const lat = Number(location.latitude);
-  const lon = Number(location.longitude);
+});
 
-  if (!Number.isFinite(lat) ||
-      !Number.isFinite(lon)) return;
+/* Automatically Resize Map */
 
-  const handler =
-    window.webkit?.messageHandlers
-      ?.reverseGeocodeMithaiLocation;
+const mapResizeObserver = new ResizeObserver(() => {
 
-  if (handler) {
-    locationNameEl.textContent = "Your location";
-    locationAddressEl.textContent = "Finding address...";
-
-    handler.postMessage({
-      latitude: lat,
-      longitude: lon
+    orderMap.invalidateSize({
+        pan: false
     });
-  } else {
-    locationNameEl.textContent = "Your location";
-    locationAddressEl.textContent =
-      "Address unavailable";
-  }
-}
 
-/* REVERSE GEOCODING CALLBACK */
-window.onMithaiReverseGeocoded = function(data) {
-  if (!data || !data.address) return;
-
-  const current = window.APP_LOCATION;
-  if (!current) return;
-
-  if (
-    Number(data.latitude) !== Number(current.latitude) ||
-    Number(data.longitude) !== Number(current.longitude)
-  ) return;
-
-  window.onAppLocationReceived({
-    latitude: current.latitude,
-    longitude: current.longitude,
-    address: data.address
-  });
-};
-
-/* RESTORE SAVED LOCATION */
-(function restoreMithaiLocation() {
-  if (window.APP_LOCATION) {
-    window.onAppLocationReceived(window.APP_LOCATION);
-    return;
-  }
-
-  try {
-    const savedAddress =
-      localStorage.getItem("mithaiUserAddress") || "";
-
-    const savedLat =
-      localStorage.getItem("mithaiUserLat");
-
-    const savedLon =
-      localStorage.getItem("mithaiUserLon");
-
-    if (savedAddress) {
-      const restored = {
-        address: savedAddress
-      };
-
-      if (savedLat !== null && savedLon !== null) {
-        const lat = Number(savedLat);
-        const lon = Number(savedLon);
-
-        if (Number.isFinite(lat) && Number.isFinite(lon)) {
-          restored.latitude = lat;
-          restored.longitude = lon;
-        }
-      }
-
-      window.APP_LOCATION = restored;
-      updateMithaiLocation(restored);
-    }
-  } catch (error) {}
-})();
-
-/* CHANGE LOCATION */
-function changeLocation() {
-  // iOS WKWebView location picker
-  const ios = window.webkit?.messageHandlers?.changeMithaiLocation;
-  if (ios && typeof ios.postMessage === "function") {
-    ios.postMessage("open");
-    return;
-  }
-  // Android WebView JavascriptInterface: support common bridge names.
-  for (const name of ["Android", "MithaiAndroid", "AndroidBridge"]) {
-    const bridge = window[name];
-    if (!bridge) continue;
-    for (const method of ["changeMithaiLocation", "openLocationPicker", "requestLocation"]) {
-      if (typeof bridge[method] === "function") {
-        bridge[method]();
-        return;
-      }
-    }
-  }
-  // Browser fallback: location selection remains available through native apps.
-  console.log("Native location picker unavailable");
-}
-
-/* MENU */
-/* Login overlay menu handler defined below */
-
-/* ============================
-   SEARCH BAR FUNCTIONALITY
-============================ */
-
-const mithaiSearchInput =
-  document.getElementById("mithaiSearchInput");
-
-const mithaiSearchClear =
-  document.getElementById("mithaiSearchClear");
-
-function updateSearchClear() {
-  mithaiSearchClear.style.display =
-    mithaiSearchInput.value ? "flex" : "none";
-}
-
-mithaiSearchInput.addEventListener("input", function() {
-  updateSearchClear();
-
-  const query = mithaiSearchInput.value.trim();
-
-  // Custom event for future product search integration
-  window.dispatchEvent(
-    new CustomEvent("mithaiSearch", {
-      detail: { query: query }
-    })
-  );
 });
 
-mithaiSearchClear.addEventListener("click", function() {
-  mithaiSearchInput.value = "";
-  mithaiSearchInput.dispatchEvent(
-    new Event("input", { bubbles: true })
-  );
-  mithaiSearchInput.focus();
-});
+mapResizeObserver.observe(
+    document.getElementById("orderPlacedMap")
+);
 
-mithaiSearchInput.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    mithaiSearchInput.blur();
-  }
-});
+/* Restaurant Call */
 
-(function() {
-  const lines = document.querySelectorAll(
-    "#animatedSnackTitle .line"
-  );
+document.getElementById(
+    "orderPlacedRestaurantCall"
+).addEventListener("click", function () {
 
-  let letterIndex = 0;
-
-  lines.forEach(line => {
-    const text = line.textContent;
-    line.textContent = "";
-
-    [...text].forEach(char => {
-      const span = document.createElement("span");
-      span.className = "letter";
-      span.textContent = char === " " ? "\u00A0" : char;
-
-      span.style.animationDelay =
-        (letterIndex * 0.12) + "s";
-
-      line.appendChild(span);
-      letterIndex++;
-    });
-  });
-})();
-
-function mithaiSwitchTab(button, tab) {
-
-  document.querySelectorAll(".mithai-nav-item")
-    .forEach(item => item.classList.remove("active"));
-
-  button.classList.add("active");
-
-  window.dispatchEvent(
-    new CustomEvent("mithaiTabChange", {
-      detail: { tab: tab }
-    })
-  );
-}
-/* COMMON SHIMMER - ALL PRODUCT SECTIONS */
-
-function showMithaiShimmer(containerId, count = 4) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-
-  container.innerHTML = Array.from({ length: count }, () => `
-    <div class="mithai-snack-item mithai-skeleton" aria-hidden="true">
-      <div class="mithai-skeleton-box mithai-skeleton-image"></div>
-      <div class="mithai-skeleton-box mithai-skeleton-price"></div>
-      <div class="mithai-skeleton-box mithai-skeleton-name"></div>
-      <div class="mithai-skeleton-box mithai-skeleton-quantity"></div>
-    </div>
-  `).join("");
-}
-
-/* MITHAI PRODUCT ADD / QUANTITY */
-
-const mithaiCart = new Map();
-
-function createMithaiAddButton(product) {
-  const wrapper = document.createElement("div");
-  wrapper.className = "mithai-image-add";
-  const productId = String(product.id);
-
-  // Create controls only ONCE. Replacing focused buttons on every tap
-  // can make iOS WKWebView move the page unexpectedly.
-  const addBtn = document.createElement("button");
-  addBtn.type = "button";
-  addBtn.className = "mithai-add-btn";
-  addBtn.textContent = "ADD";
-
-  const control = document.createElement("div");
-  control.className = "mithai-qty-control";
-  const minus = document.createElement("button");
-  minus.type = "button";
-  minus.textContent = "−";
-  const number = document.createElement("span");
-  number.className = "mithai-number-animate";
-  const plus = document.createElement("button");
-  plus.type = "button";
-  plus.textContent = "+";
-  control.append(minus, number, plus);
-  wrapper.append(addBtn, control);
-
-  // Prevent iOS WKWebView from scrolling the page to focus a tapped button.
-  // Preventing pointerdown default keeps click handlers working.
-  wrapper.addEventListener("pointerdown", function(event) {
-    if (event.target.closest("button") && event.cancelable) {
-      event.preventDefault();
-    }
-  });
-  wrapper.addEventListener("mousedown", function(event) {
-    if (event.target.closest("button") && event.cancelable) {
-      event.preventDefault();
-    }
-  });
-
-  function renderButton() {
-    const qty = mithaiCart.get(productId)?.qty || 0;
-    addBtn.style.visibility = qty === 0 ? "visible" : "hidden";
-    addBtn.style.pointerEvents = qty === 0 ? "auto" : "none";
-    control.style.visibility = qty === 0 ? "hidden" : "visible";
-    control.style.pointerEvents = qty === 0 ? "none" : "auto";
-    number.textContent = String(qty);
-  }
-
-  function changeQuantity(amount) {
-    const current = mithaiCart.get(productId)?.qty || 0;
-    const next = Math.max(0, current + amount);
-    if (next === current) return;
-
-    if (next === 0) {
-      mithaiCart.delete(productId);
+    if (restaurantMobile) {
+        window.location.href = "tel:" + restaurantMobile;
     } else {
-      mithaiCart.set(productId, { product: product, qty: next });
+        alert("Restaurant phone number unavailable");
     }
 
-    // Blur only when changing ADD <-> quantity control.
-    if ((current === 0 || next === 0) &&
-        wrapper.contains(document.activeElement) &&
-        typeof document.activeElement.blur === "function") {
-      document.activeElement.blur();
-    }
-    renderButton();
+});
 
-    const cartTotal = [...mithaiCart.values()].reduce(
-      (sum, item) => {
-        const price = Number(
-          item.product.mithai_price ??
-          item.product.discount_price ??
-          item.product.original_price ??
-          0
-        );
+/* Order Receipt Click */
 
-        return sum + price * item.qty;
-      },
-      0
-    );
+document.getElementById(
+    "orderPlacedReceiptRow"
+).addEventListener("click", function () {
 
-    if (typeof updateFreeDeliveryProgress === "function") {
-      updateFreeDeliveryProgress(cartTotal);
-    }
-    updatePinkCartCount([...mithaiCart.values()].reduce((sum, item) => sum + item.qty, 0));
-    if (amount > 0 && next > 0) {
-      updatePinkCartProductImage(product.image1);
-    } else if (mithaiCart.size === 0) {
-      updatePinkCartProductImage(null);
-    } else if (next === 0) {
-      const remaining = [...mithaiCart.values()].at(-1);
-      updatePinkCartProductImage(remaining?.product?.image1);
-    }
+    console.log("Selected order:", orderNumber);
 
-    window.dispatchEvent(
-      new CustomEvent("mithaiCartUpdated", {
-        detail: { cartTotal }
-      })
-    );
-  }
+});
 
-  addBtn.addEventListener("click", function(event) {
-    event.stopPropagation();
-    changeQuantity(1);
-  });
-  minus.addEventListener("click", function(event) {
-    event.stopPropagation();
-    changeQuantity(-1);
-  });
-  plus.addEventListener("click", function(event) {
-    event.stopPropagation();
-    changeQuantity(1);
-  });
-
-  renderButton();
-  return wrapper;
-}
-
-async function loadMithaiProductOne() {
-
-  const container =
-    document.getElementById("mithaiProductOne");
-
-  if (!container) return;
-showMithaiShimmer("mithaiProductOne");
-  try {
-
-    if (!window.mithaiSupabase) {
-      throw new Error("Supabase client not initialized");
-    }
-
-    const { data, error } = await window.mithaiSupabase
-      .from("mithai_products")
-      .select(
-        "id, product_name, quantity, image1, original_price, discount_price, mithai_price"
-      )
-      .in("id", [1, 3])
-      .order("id", { ascending: true });
-
-    if (error) throw error;
-
-    console.log("✅ MITHAI PRODUCTS:", data);
-
-    const fragment = document.createDocumentFragment();
-
-    data.forEach(product => {
-
-      const item = document.createElement("div");
-      item.className = "mithai-snack-item";
-
-      // IMAGE BOX
-      const imageBox = document.createElement("div");
-      imageBox.className = "mithai-snack-image-box";
-
-      if (product.image1) {
-        const image = document.createElement("img");
-        image.className = "mithai-snack-image";
-        image.src = product.image1;
-        image.alt = product.product_name || "Snack";
-        image.loading = "lazy";
-
-        imageBox.appendChild(image);
-      }
-// ADD BUTTON INSIDE IMAGE BOTTOM-RIGHT
-const addButton = createMithaiAddButton(product);
-imageBox.appendChild(addButton);
-      // PRICE ROW
-      const priceRow = document.createElement("div");
-      priceRow.className = "mithai-snack-price-row";
-
-      const sellingPrice =
-        product.mithai_price ??
-        product.discount_price ??
-        product.original_price;
-
-      const mainPrice = document.createElement("span");
-      mainPrice.className = "mithai-snack-main-price";
-      mainPrice.textContent =
-        sellingPrice != null
-          ? "₹" + sellingPrice
-          : "Price unavailable";
-
-      priceRow.appendChild(mainPrice);
-
-      // ORIGINAL PRICE
-      if (
-        product.original_price != null &&
-        sellingPrice != null &&
-        Number(product.original_price) > Number(sellingPrice)
-      ) {
-
-        const oldPrice = document.createElement("span");
-        oldPrice.className = "mithai-snack-old-price";
-        oldPrice.textContent = "₹" + product.original_price;
-
-        priceRow.appendChild(oldPrice);
-      }
-
-      // PRODUCT NAME
-      const name = document.createElement("div");
-      name.className = "mithai-snack-name";
-      name.textContent = product.product_name || "Snack";
-
-      // QUANTITY
-      const quantity = document.createElement("div");
-      quantity.className = "mithai-snack-quantity";
-      quantity.textContent = product.quantity || "";
-
-      item.append(
-        imageBox,
-        priceRow,
-        name,
-        quantity
-      );
-
-      fragment.appendChild(item);
-
-    });
-
-    if (!data.length) {
-      container.textContent = "No snacks found";
-      return;
-    }
-
-    container.replaceChildren(fragment);
-
-  } catch (error) {
-
-    console.error("❌ MITHAI PRODUCT ERROR:", error);
-    container.textContent = "Unable to load snacks";
-
-  }
-}
-
-loadMithaiProductOne();
-
-
-</script>
-
-
-<script>
-const FREE_DELIVERY_TARGET = 200;
-/* Keep every delivery message fully visible, including long ₹ amounts. */
-function fitMithaiDeliveryText() {
-  const area = document.querySelector('#mithaiFreeDeliveryBar .deliveryText');
-  if (!area) return;
-  const width = area.clientWidth;
-  if (!width) return;
-  const canvas = fitMithaiDeliveryText.canvas || (fitMithaiDeliveryText.canvas = document.createElement('canvas'));
-  const ctx = canvas.getContext('2d');
-  for (const [selector, base, minimum] of [['.deliveryTitle', 13, 8], ['.deliverySub', 11, 7]]) {
-    const element = area.querySelector(selector);
-    if (!element) continue;
-    element.style.animation = 'none';
-    element.style.transform = 'none';
-    element.style.display = 'block';
-    element.style.whiteSpace = 'nowrap';
-    element.style.maxWidth = '100%';
-    const weight = getComputedStyle(element).fontWeight;
-    const family = getComputedStyle(element).fontFamily;
-    let size = base;
-    while (size > minimum) {
-      ctx.font = `${weight} ${size}px ${family}`;
-      if (ctx.measureText(element.textContent).width <= width - 2) break;
-      size -= 0.25;
-    }
-    element.style.fontSize = `${size}px`;
-    element.style.letterSpacing = size === minimum ? '-0.2px' : 'normal';
-  }
-}
-window.addEventListener('resize', fitMithaiDeliveryText, {passive:true});
-if (window.ResizeObserver) {
-  const deliveryTextNode = document.querySelector('#mithaiFreeDeliveryBar .deliveryText');
-  if (deliveryTextNode) {
-    let lastDeliveryWidth = -1;
-    new ResizeObserver(entries => {
-      const width = Math.round(entries[0].contentRect.width);
-      if (width === lastDeliveryWidth) return;
-      lastDeliveryWidth = width;
-      requestAnimationFrame(fitMithaiDeliveryText);
-    }).observe(deliveryTextNode);
-  }
-}
-function updateFreeDeliveryProgress(cartTotal) {
-  const total = Math.max(0, Number(cartTotal) || 0);
-  const pending = Math.max(FREE_DELIVERY_TARGET - total, 0);
-  const ring = document.getElementById('freeDeliveryRing');
-  const title = document.querySelector('#mithaiFreeDeliveryBar .deliveryTitle');
-  const sub = document.querySelector('#mithaiFreeDeliveryBar .deliverySub');
-  const progress = Math.min(total / FREE_DELIVERY_TARGET, 1);
-  if (ring) ring.style.strokeDashoffset = 94.25 * (1 - progress);
-  if (title && sub) {
-    if (total >= FREE_DELIVERY_TARGET) {
-      title.textContent = 'Free Delivery Unlocked';
-      sub.textContent = 'Your order is eligible for free delivery';
-      sub.classList.remove('is-marquee');
-    } else {
-      title.textContent = 'Popular around your area';
-      sub.textContent = `Shop for ₹${pending} to unlock free delivery`;
-      sub.classList.remove('is-marquee');
-    }
-  }
-  requestAnimationFrame(fitMithaiDeliveryText);
-}
-updateFreeDeliveryProgress(0);
-function updatePinkCartCount(count) {
-  const quantity = Math.max(0, Math.floor(Number(count) || 0));
-  const el = document.getElementById("pinkCartCount");
-  const cartBar = document.getElementById("mithaiPinkCartBar");
-  if (el) el.textContent = quantity + (quantity === 1 ? " item" : " items");
-  if (cartBar) {
-    const hasItems = quantity > 0;
-    cartBar.classList.toggle("is-hidden", !hasItems);
-    cartBar.setAttribute("aria-hidden", String(!hasItems));
-  }
-  if (quantity === 0) updatePinkCartProductImage(null);
-}
-function updatePinkCartProductImage(imageUrl) {
-  const box = document.getElementById("pinkCartImageBox");
-  if (!box) return;
-  if (!imageUrl) { box.replaceChildren(); return; }
-  const current = box.querySelector(".pinkCartProductImage:last-child");
-  if (current && current.getAttribute("src") === imageUrl) return;
-  // Clean up previous animations if products are added quickly.
-  box.querySelectorAll(".pinkCartProductImage:not(:last-child)").forEach(img => img.remove());
-  const next = document.createElement("img");
-  next.className = "pinkCartProductImage cartImageEnter";
-  next.src = imageUrl;
-  next.alt = "";
-  if (current) {
-    current.classList.remove("cartImageEnter");
-    current.classList.add("cartImageExit");
-  }
-  box.appendChild(next);
-  next.addEventListener("animationend", () => {
-    if (!next.isConnected) return;
-    box.querySelectorAll(".pinkCartProductImage").forEach(img => {
-      if (img !== next) img.remove();
-    });
-    next.classList.remove("cartImageEnter");
-  }, { once: true });
-}
-function openMithaiCart() {
-  if (typeof window.openCart === "function") window.openCart();
-  else window.dispatchEvent(new CustomEvent("mithaiOpenCart"));
-}
-// The existing product Add / +/- controls update the count and product image.
-
-</script>
-
-
-<script>
-/* MITHAI HAPTICS — native iOS/Android, browser fallback.
-   Native handlers must be registered by the app for reliable iOS feedback. */
-(function () {
-  "use strict";
-  function mithaiHaptic() {
-    try {
-      const ios = window.webkit?.messageHandlers?.haptic;
-      if (ios && typeof ios.postMessage === "function") {
-        ios.postMessage("light");
-        return;
-      }
-    } catch (_) {}
-    try {
-      for (const name of ["Android", "MithaiAndroid", "AndroidBridge"]) {
-        const bridge = window[name];
-        if (!bridge) continue;
-        if (typeof bridge.haptic === "function") { bridge.haptic("light"); return; }
-        if (typeof bridge.vibrate === "function") { bridge.vibrate(12); return; }
-      }
-    } catch (_) {}
-    try { if (navigator.vibrate) navigator.vibrate(12); } catch (_) {}
-  }
-  // Haptics only on deliberate controls, never blank page touches.
-  // Event delegation supports dynamically rendered product cards.
-  function isMithaiHapticTarget(target) {
-    return target instanceof Element && Boolean(target.closest(
-      '.mithai-add-btn, .mithai-qty-control button, .mithai-bottom-nav .mithai-nav-item, .mithai-order-now, .mithai-location, .mithai-snack-image, .mithai-menu'
-    ));
-  }
-  document.addEventListener("pointerdown", function (event) {
-    if (event.pointerType === "mouse" || event.isPrimary === false) return;
-    if (isMithaiHapticTarget(event.target)) mithaiHaptic();
-  }, { passive: true, capture: true });
-  // Accessibility: keyboard activation also receives feedback.
-  document.addEventListener("keydown", function (event) {
-    if (event.repeat || (event.key !== "Enter" && event.key !== " ")) return;
-    if (isMithaiHapticTarget(event.target)) mithaiHaptic();
-  }, { passive: true, capture: true });
-  window.mithaiHaptic = mithaiHaptic;
-})();
 </script>
 
 </body>
