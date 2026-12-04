@@ -3,12 +3,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
+
 * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
@@ -20,7 +25,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* Sticky Green Header */
+/* Sticky Header */
 
 .orderPlacedHeader {
     position: sticky;
@@ -74,8 +79,6 @@ body {
     overflow: hidden;
 }
 
-/* Order Status */
-
 .orderPlacedStatus {
     width: 100%;
     padding: 6px 12px 12px;
@@ -88,7 +91,7 @@ body {
     color: #ffffff;
 }
 
-/* Map Wrapper */
+/* Map */
 
 .orderPlacedMapWrapper {
     position: relative;
@@ -115,8 +118,6 @@ body {
     height: 80dvh;
 }
 
-/* Map Expand Button */
-
 .orderPlacedMapExpand {
     position: absolute;
     top: 14px;
@@ -136,8 +137,6 @@ body {
     padding: 0;
     box-shadow: 0 2px 10px rgba(0,0,0,0.12);
 }
-
-/* White Map Fading */
 
 .orderPlacedMapFade {
     position: absolute;
@@ -163,7 +162,7 @@ body {
     bottom: 110px;
 }
 
-/* Rounded Content Box */
+/* Main Content Box */
 
 .orderPlacedContentBox {
     position: relative;
@@ -201,16 +200,12 @@ body {
     }
 }
 
-/* Delivery Partner Row */
-
 .orderPlacedPartnerRow {
     width: 100%;
     display: flex;
     align-items: center;
     gap: 8px;
 }
-
-/* Partner Image - Reduced Size */
 
 .orderPlacedPartnerImage {
     width: 45px;
@@ -223,15 +218,11 @@ body {
     display: block;
 }
 
-/* Partner Information */
-
 .orderPlacedPartnerInfo {
     flex: 1;
     min-width: 0;
     overflow: hidden;
 }
-
-/* Partner Name - Always Single Line */
 
 .orderPlacedPartnerName {
     display: block;
@@ -247,8 +238,6 @@ body {
     text-overflow: clip;
 }
 
-/* Partner Status */
-
 .orderPlacedPartnerStatus {
     width: 100%;
     font-size: 12px;
@@ -258,8 +247,6 @@ body {
     white-space: nowrap;
 }
 
-/* Partner Action Buttons */
-
 .orderPlacedPartnerActions {
     display: flex;
     align-items: center;
@@ -267,8 +254,6 @@ body {
     gap: 6px;
     flex-shrink: 0;
 }
-
-/* Chat & Call Buttons */
 
 .orderPlacedPartnerChat,
 .orderPlacedPartnerCall {
@@ -293,8 +278,6 @@ body {
     transform: scale(0.92);
 }
 
-/* Partner Divider */
-
 .orderPlacedPartnerDivider {
     width: 100%;
     height: 1px;
@@ -310,8 +293,6 @@ body {
     align-items: center;
     gap: 12px;
 }
-
-/* Restaurant Image - Reduced Size */
 
 .orderPlacedRestaurantImage {
     width: 45px;
@@ -330,8 +311,6 @@ body {
     overflow: hidden;
 }
 
-/* Restaurant Name */
-
 .orderPlacedInfoName {
     width: 100%;
     font-size: 15px;
@@ -344,8 +323,6 @@ body {
     text-overflow: clip;
 }
 
-/* Restaurant Address */
-
 .orderPlacedInfoAddress {
     width: 100%;
     font-size: 12px;
@@ -356,8 +333,6 @@ body {
     overflow: hidden;
     text-overflow: clip;
 }
-
-/* Restaurant Call Button */
 
 .orderPlacedRestaurantCall {
     width: 40px;
@@ -396,7 +371,9 @@ body {
     margin: 0;
 }
 
-/* Order Receipt Row */
+/* ==============================
+   ORDER RECEIPT DROPDOWN
+================================ */
 
 .orderPlacedReceiptRow {
     width: 100%;
@@ -411,8 +388,6 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* Receipt Icon */
-
 .orderPlacedReceiptIcon {
     width: 21px;
     height: 19px;
@@ -424,8 +399,6 @@ body {
     color: #17243B;
 }
 
-/* Order Information */
-
 .orderPlacedReceiptInfo {
     flex: 1;
     min-width: 0;
@@ -434,18 +407,16 @@ body {
     gap: 4px;
 }
 
-/* Order Number */
+/* Order ID - Slightly Bold */
 
 .orderPlacedReceiptNumber {
     font-size: 15px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 19px;
     color: #17243B;
     white-space: nowrap;
     overflow: hidden;
 }
-
-/* Items Count */
 
 .orderPlacedItemsCount {
     font-size: 12px;
@@ -455,16 +426,157 @@ body {
     white-space: nowrap;
 }
 
-/* Right Arrow */
+/* Animated Dropdown Arrow */
 
 .orderPlacedReceiptArrow {
     align-self: center;
     flex-shrink: 0;
     font-size: 15px;
     color: #17243B;
+    transition: transform 0.3s ease;
 }
 
-/* Help & Support Row */
+.orderPlacedReceiptRow.isOpen
+.orderPlacedReceiptArrow {
+    transform: rotate(180deg);
+}
+
+/* Smooth Expand / Collapse */
+
+.orderPlacedOrderDropdown {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        grid-template-rows 0.35s ease,
+        opacity 0.25s ease,
+        visibility 0.35s;
+}
+
+.orderPlacedOrderDropdown.isOpen {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+}
+
+.orderPlacedDropdownInner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.orderPlacedDropdownContent {
+    padding: 0 4px 16px 10px;
+}
+
+/* Individual Order Items */
+
+.orderPlacedOrderItems {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 4px 0 16px;
+}
+
+.orderPlacedOrderItem {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.orderPlacedOrderItemLeft {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: #17243B;
+    overflow-wrap: anywhere;
+}
+
+.orderPlacedOrderItemQty {
+    font-size: 13px;
+    font-weight: 400;
+    color: #777777;
+    margin-left: 5px;
+    white-space: nowrap;
+}
+
+.orderPlacedOrderItemPrice {
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: #17243B;
+    white-space: nowrap;
+}
+
+/* Rupee Symbol - Normal Weight */
+
+.orderPlacedRupee {
+    font-family: Arial, sans-serif;
+    font-weight: 400 !important;
+}
+
+/* Bill Details */
+
+.orderPlacedBillDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px 0;
+    border-top: 1px dashed #dddddd;
+}
+
+.orderPlacedBillRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.orderPlacedBillLabel {
+    font-size: 13px;
+    font-weight: 400;
+    color: #777777;
+}
+
+.orderPlacedBillAmount {
+    font-size: 13px;
+    font-weight: 500;
+    color: #17243B;
+    white-space: nowrap;
+}
+
+/* Final Total */
+
+.orderPlacedFinalTotal {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 0 2px;
+    border-top: 1px dashed #dddddd;
+}
+
+.orderPlacedFinalTotalLabel {
+    font-size: 15px;
+    font-weight: 700;
+    color: #17243B;
+}
+
+.orderPlacedFinalTotalPrice {
+    font-size: 17px;
+    font-weight: 700;
+    color: #17243B;
+    white-space: nowrap;
+}
+
+/* Help & Support */
 
 .orderPlacedSupportRow {
     width: 100%;
@@ -479,8 +591,6 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* Circular Help Image */
-
 .orderPlacedSupportImage {
     width: 36px;
     height: 36px;
@@ -492,8 +602,6 @@ body {
     display: block;
 }
 
-/* Support Text Container */
-
 .orderPlacedSupportInfo {
     flex: 1;
     min-width: 0;
@@ -501,8 +609,6 @@ body {
     flex-direction: column;
     gap: 4px;
 }
-
-/* Support Title */
 
 .orderPlacedSupportTitle {
     width: 100%;
@@ -514,16 +620,12 @@ body {
     overflow-wrap: break-word;
 }
 
-/* Support Sub Text */
-
 .orderPlacedSupportSubtitle {
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
     color: #777777;
 }
-
-/* Support Right Arrow */
 
 .orderPlacedSupportArrow {
     flex-shrink: 0;
@@ -548,6 +650,15 @@ body {
         width: 32px;
         height: 32px;
         font-size: 14px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .orderPlacedOrderDropdown,
+    .orderPlacedReceiptArrow {
+        transition: none;
     }
 
 }
@@ -617,11 +728,11 @@ body {
 
 </div>
 
-<!-- Rounded Content Box -->
+<!-- Main Content Box -->
 
 <div class="orderPlacedContentBox">
 
-    <!-- Delivery Partner Section -->
+    <!-- Delivery Partner -->
 
     <div class="orderPlacedPartnerSection"
          id="orderPlacedPartnerSection">
@@ -645,8 +756,6 @@ body {
                 </div>
 
             </div>
-
-            <!-- Chat & Call Buttons -->
 
             <div class="orderPlacedPartnerActions">
 
@@ -704,15 +813,15 @@ body {
 
     </div>
 
-    <!-- First Divider -->
-
     <div class="orderPlacedDivider"></div>
 
-    <!-- Order Receipt Row -->
+    <!-- Order Receipt Button -->
 
     <button class="orderPlacedReceiptRow"
             id="orderPlacedReceiptRow"
-            aria-label="View order details">
+            aria-label="View order details"
+            aria-expanded="false"
+            aria-controls="orderPlacedOrderDropdown">
 
         <i class="fa-regular fa-file-lines orderPlacedReceiptIcon"></i>
 
@@ -734,15 +843,108 @@ body {
 
         </div>
 
-        <i class="fa-solid fa-chevron-right orderPlacedReceiptArrow"></i>
+        <i class="fa-solid fa-chevron-down orderPlacedReceiptArrow"></i>
 
     </button>
 
-    <!-- Second Divider -->
+    <!-- Expandable Order Details -->
+
+    <div class="orderPlacedOrderDropdown"
+         id="orderPlacedOrderDropdown"
+         aria-hidden="true">
+
+        <div class="orderPlacedDropdownInner">
+
+            <div class="orderPlacedDropdownContent">
+
+                <!-- Ordered Items -->
+
+                <div class="orderPlacedOrderItems"
+                     id="orderPlacedOrderItems">
+                </div>
+
+                <!-- Bill Details -->
+
+                <div class="orderPlacedBillDetails">
+
+                    <div class="orderPlacedBillRow">
+
+                        <span class="orderPlacedBillLabel">
+                            Items total
+                        </span>
+
+                        <span class="orderPlacedBillAmount"
+                              id="orderPlacedItemsTotal">
+                        </span>
+
+                    </div>
+
+                    <div class="orderPlacedBillRow">
+
+                        <span class="orderPlacedBillLabel">
+                            Delivery fee
+                        </span>
+
+                        <span class="orderPlacedBillAmount"
+                              id="orderPlacedDeliveryFee">
+                        </span>
+
+                    </div>
+
+                    <div class="orderPlacedBillRow">
+
+                        <span class="orderPlacedBillLabel">
+                            Handling fee
+                        </span>
+
+                        <span class="orderPlacedBillAmount"
+                              id="orderPlacedHandlingFee">
+                        </span>
+
+                    </div>
+
+                    <!-- Discount - Hidden If Zero -->
+
+                    <div class="orderPlacedBillRow"
+                         id="orderPlacedDiscountRow"
+                         style="display:none">
+
+                        <span class="orderPlacedBillLabel">
+                            Discount
+                        </span>
+
+                        <span class="orderPlacedBillAmount"
+                              id="orderPlacedDiscount"
+                              style="color:#16a34a">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- Total Amount -->
+
+                <div class="orderPlacedFinalTotal">
+
+                    <span class="orderPlacedFinalTotalLabel">
+                        Total amount
+                    </span>
+
+                    <span class="orderPlacedFinalTotalPrice"
+                          id="orderPlacedFinalTotalPrice">
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
     <div class="orderPlacedSecondDivider"></div>
 
-    <!-- Help & Support Row -->
+    <!-- Help & Support -->
 
     <button class="orderPlacedSupportRow"
             id="orderPlacedSupportRow"
@@ -780,10 +982,25 @@ const restaurantName = "Sri Venkateswara Family Restaurant";
 const restaurantAddress = "Main Road, Tanuku, Andhra Pradesh";
 const restaurantMobile = "";
 
-/* Order Details */
+/* ==============================
+   ORDER DATA
+================================ */
 
 const orderNumber = "1024";
-const orderItemsCount = 2;
+
+let orderItems = [
+
+    {
+        name: "Biryani",
+        qty: 2,
+        price: 100
+    }
+
+];
+
+let orderDeliveryFee = 20;
+let orderHandlingFee = 5;
+let orderDiscount = 0;
 
 /* Delivery Partner Data */
 
@@ -800,6 +1017,191 @@ let deliveryPartner = {
     status: "on_the_way"
 
 };
+
+/* ==============================
+   PRICE FORMAT
+================================ */
+
+function orderPlacedFormatPrice(amount) {
+
+    const number = Number(amount) || 0;
+
+    const formatted = number.toLocaleString(
+        "en-IN",
+        {
+            minimumFractionDigits: Number.isInteger(number) ? 0 : 2,
+            maximumFractionDigits: 2
+        }
+    );
+
+    return '<span class="orderPlacedRupee">₹</span>'
+        + formatted + '/-';
+
+}
+
+/* ==============================
+   RENDER ORDER DETAILS
+================================ */
+
+function orderPlacedRenderOrderDetails() {
+
+    const itemsContainer = document.getElementById(
+        "orderPlacedOrderItems"
+    );
+
+    itemsContainer.replaceChildren();
+
+    let itemsTotal = 0;
+    let itemsCount = 0;
+
+    orderItems.forEach(function(item) {
+
+        const quantity = Math.max(
+            0,
+            Number(item.qty) || 0
+        );
+
+        const unitPrice = Math.max(
+            0,
+            Number(item.price) || 0
+        );
+
+        const itemTotal = unitPrice * quantity;
+
+        itemsTotal += itemTotal;
+        itemsCount += quantity;
+
+        const row = document.createElement("div");
+
+        row.className = "orderPlacedOrderItem";
+
+        const left = document.createElement("div");
+
+        left.className = "orderPlacedOrderItemLeft";
+
+        const itemName = document.createElement("span");
+
+        itemName.textContent = item.name;
+
+        const itemQty = document.createElement("span");
+
+        itemQty.className = "orderPlacedOrderItemQty";
+
+        itemQty.textContent = "x" + quantity;
+
+        left.append(itemName, itemQty);
+
+        const price = document.createElement("div");
+
+        price.className = "orderPlacedOrderItemPrice";
+
+        price.innerHTML = orderPlacedFormatPrice(
+            itemTotal
+        );
+
+        row.append(left, price);
+
+        itemsContainer.appendChild(row);
+
+    });
+
+    /* Items Count */
+
+    document.getElementById(
+        "orderPlacedItemsCount"
+    ).textContent = itemsCount +
+        (itemsCount === 1 ? " item" : " items");
+
+    /* Bill Amounts */
+
+    document.getElementById(
+        "orderPlacedItemsTotal"
+    ).innerHTML = orderPlacedFormatPrice(
+        itemsTotal
+    );
+
+    document.getElementById(
+        "orderPlacedDeliveryFee"
+    ).innerHTML = orderPlacedFormatPrice(
+        orderDeliveryFee
+    );
+
+    document.getElementById(
+        "orderPlacedHandlingFee"
+    ).innerHTML = orderPlacedFormatPrice(
+        orderHandlingFee
+    );
+
+    /* Discount */
+
+    document.getElementById(
+        "orderPlacedDiscountRow"
+    ).style.display = orderDiscount > 0
+        ? "flex"
+        : "none";
+
+    document.getElementById(
+        "orderPlacedDiscount"
+    ).innerHTML = "-" + orderPlacedFormatPrice(
+        orderDiscount
+    );
+
+    /* Final Total */
+
+    const finalTotal = Math.max(
+        0,
+        itemsTotal
+        + Number(orderDeliveryFee)
+        + Number(orderHandlingFee)
+        - Number(orderDiscount)
+    );
+
+    document.getElementById(
+        "orderPlacedFinalTotalPrice"
+    ).innerHTML = orderPlacedFormatPrice(
+        finalTotal
+    );
+
+}
+
+/* Initial Order Render */
+
+orderPlacedRenderOrderDetails();
+
+/* ==============================
+   ORDER DROPDOWN TOGGLE
+================================ */
+
+const receiptButton = document.getElementById(
+    "orderPlacedReceiptRow"
+);
+
+const orderDropdown = document.getElementById(
+    "orderPlacedOrderDropdown"
+);
+
+receiptButton.addEventListener("click", function () {
+
+    const isOpen = orderDropdown.classList.toggle(
+        "isOpen"
+    );
+
+    receiptButton.classList.toggle(
+        "isOpen",
+        isOpen
+    );
+
+    receiptButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    orderDropdown.setAttribute(
+        "aria-hidden",
+        String(!isOpen)
+    );
+
+});
 
 /* Auto Fit Partner Name */
 
@@ -914,7 +1316,7 @@ function orderPlacedRenderPartner() {
 
 }
 
-/* Update Partner Dynamically */
+/* Update Partner */
 
 function orderPlacedUpdatePartner(newData) {
 
@@ -930,11 +1332,9 @@ function orderPlacedUpdatePartner(newData) {
 
 }
 
-/* Initial Partner Render */
-
 orderPlacedRenderPartner();
 
-/* Auto Adjust Partner Text On Resize */
+/* Resize Partner Text */
 
 const partnerResizeObserver = new ResizeObserver(() => {
 
@@ -957,12 +1357,6 @@ document.getElementById(
     "orderPlacedPartnerChat"
 ).addEventListener("click", function () {
 
-    orderPlacedOpenPartnerChat();
-
-});
-
-function orderPlacedOpenPartnerChat() {
-
     if (!deliveryPartner.assigned) {
         return;
     }
@@ -973,9 +1367,9 @@ function orderPlacedOpenPartnerChat() {
         orderNumber
     );
 
-    // Connect delivery partner chat popup here.
+    // Connect delivery partner chat here.
 
-}
+});
 
 /* Call Delivery Partner */
 
@@ -1009,13 +1403,11 @@ function orderPlacedLimitWords(text, limit) {
 
 }
 
-/* Full Restaurant Name */
+/* Restaurant Details */
 
 document.getElementById(
     "orderPlacedFullRestaurantName"
 ).textContent = restaurantName;
-
-/* Restaurant Name - 2 Words */
 
 document.getElementById(
     "orderPlacedShortName"
@@ -1023,8 +1415,6 @@ document.getElementById(
     restaurantName,
     2
 );
-
-/* Restaurant Address - 3 Words */
 
 document.getElementById(
     "orderPlacedShortAddress"
@@ -1038,13 +1428,6 @@ document.getElementById(
 document.getElementById(
     "orderPlacedReceiptNumber"
 ).textContent = "Order #" + orderNumber;
-
-/* Items Count */
-
-document.getElementById(
-    "orderPlacedItemsCount"
-).textContent = orderItemsCount +
-    (orderItemsCount === 1 ? " item" : " items");
 
 /* Map */
 
@@ -1135,16 +1518,6 @@ document.getElementById(
 
 });
 
-/* Order Receipt Click */
-
-document.getElementById(
-    "orderPlacedReceiptRow"
-).addEventListener("click", function () {
-
-    console.log("Selected order:", orderNumber);
-
-});
-
 /* Help & Support */
 
 function orderPlacedOpenSupport() {
@@ -1155,16 +1528,12 @@ function orderPlacedOpenSupport() {
 
 }
 
-/* Bottom Help Button */
-
 document.getElementById(
     "orderPlacedSupportRow"
 ).addEventListener(
     "click",
     orderPlacedOpenSupport
 );
-
-/* Top Help Button */
 
 document.getElementById(
     "orderPlacedTopHelp"
