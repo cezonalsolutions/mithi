@@ -3,17 +3,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-<link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-<link rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
-
 * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
@@ -25,7 +20,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* Sticky Header */
+/* Sticky Green Header */
 
 .orderPlacedHeader {
     position: sticky;
@@ -147,7 +142,6 @@ body {
     height: 45%;
     z-index: 2;
     pointer-events: none;
-
     background: linear-gradient(
         to bottom,
         rgba(255,255,255,0) 0%,
@@ -176,7 +170,7 @@ body {
     box-shadow: 0 3px 18px rgba(0,0,0,0.10);
 }
 
-/* Delivery Partner Section */
+/* Delivery Partner */
 
 .orderPlacedPartnerSection {
     display: none;
@@ -193,7 +187,6 @@ body {
         opacity: 0;
         transform: translateY(-5px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -371,9 +364,7 @@ body {
     margin: 0;
 }
 
-/* ==============================
-   ORDER RECEIPT DROPDOWN
-================================ */
+/* Order Receipt */
 
 .orderPlacedReceiptRow {
     width: 100%;
@@ -407,8 +398,6 @@ body {
     gap: 4px;
 }
 
-/* Order ID - Slightly Bold */
-
 .orderPlacedReceiptNumber {
     font-size: 15px;
     font-weight: 600;
@@ -426,8 +415,6 @@ body {
     white-space: nowrap;
 }
 
-/* Animated Dropdown Arrow */
-
 .orderPlacedReceiptArrow {
     align-self: center;
     flex-shrink: 0;
@@ -441,14 +428,13 @@ body {
     transform: rotate(180deg);
 }
 
-/* Smooth Expand / Collapse */
+/* Smooth Order Dropdown */
 
 .orderPlacedOrderDropdown {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
     visibility: hidden;
-
     transition:
         grid-template-rows 0.35s ease,
         opacity 0.25s ease,
@@ -470,7 +456,7 @@ body {
     padding: 0 4px 16px 10px;
 }
 
-/* Individual Order Items */
+/* Order Items */
 
 .orderPlacedOrderItems {
     display: flex;
@@ -514,7 +500,7 @@ body {
     white-space: nowrap;
 }
 
-/* Rupee Symbol - Normal Weight */
+/* Normal Rupee Symbol */
 
 .orderPlacedRupee {
     font-family: Arial, sans-serif;
@@ -550,8 +536,6 @@ body {
     color: #17243B;
     white-space: nowrap;
 }
-
-/* Final Total */
 
 .orderPlacedFinalTotal {
     width: 100%;
@@ -633,6 +617,57 @@ body {
     color: #17243B;
 }
 
+/* ==============================
+   NEW TO PAY SECTION
+================================ */
+
+.orderPlacedPaymentSection {
+    width: 100%;
+    padding: 16px 2px 2px;
+    margin-top: 16px;
+    border-top: 1px solid #e8e8e8;
+}
+
+.orderPlacedPaymentSection[hidden] {
+    display: none;
+}
+
+/* To Pay & Amount */
+
+.orderPlacedPaymentRow {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.orderPlacedPaymentLabel {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #17243B;
+}
+
+.orderPlacedPaymentAmount {
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 28px;
+    color: #17243B;
+    white-space: nowrap;
+}
+
+/* Scanner Instruction */
+
+.orderPlacedPaymentSubtitle {
+    width: 100%;
+    margin-top: 7px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #777777;
+}
+
 /* Small Mobile Devices */
 
 @media (max-width: 360px) {
@@ -662,7 +697,6 @@ body {
     }
 
 }
-
 </style>
 </head>
 
@@ -815,7 +849,7 @@ body {
 
     <div class="orderPlacedDivider"></div>
 
-    <!-- Order Receipt Button -->
+    <!-- Order Receipt -->
 
     <button class="orderPlacedReceiptRow"
             id="orderPlacedReceiptRow"
@@ -847,7 +881,7 @@ body {
 
     </button>
 
-    <!-- Expandable Order Details -->
+    <!-- Order Dropdown -->
 
     <div class="orderPlacedOrderDropdown"
          id="orderPlacedOrderDropdown"
@@ -857,13 +891,9 @@ body {
 
             <div class="orderPlacedDropdownContent">
 
-                <!-- Ordered Items -->
-
                 <div class="orderPlacedOrderItems"
                      id="orderPlacedOrderItems">
                 </div>
-
-                <!-- Bill Details -->
 
                 <div class="orderPlacedBillDetails">
 
@@ -903,8 +933,6 @@ body {
 
                     </div>
 
-                    <!-- Discount - Hidden If Zero -->
-
                     <div class="orderPlacedBillRow"
                          id="orderPlacedDiscountRow"
                          style="display:none">
@@ -921,8 +949,6 @@ body {
                     </div>
 
                 </div>
-
-                <!-- Total Amount -->
 
                 <div class="orderPlacedFinalTotal">
 
@@ -970,78 +996,160 @@ body {
 
     </button>
 
+    <!-- NEW TO PAY SECTION -->
+
+    <div class="orderPlacedPaymentSection"
+         id="orderPlacedPaymentSection"
+         hidden>
+
+        <div class="orderPlacedPaymentRow">
+
+            <span class="orderPlacedPaymentLabel">
+                To pay:
+            </span>
+
+            <span class="orderPlacedPaymentAmount"
+                  id="orderPlacedPaymentAmount">
+
+                <span class="orderPlacedRupee">₹</span>200
+
+            </span>
+
+        </div>
+
+        <div class="orderPlacedPaymentSubtitle">
+
+            Ask your delivery partner to show the scanner.
+
+        </div>
+
+    </div>
+
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
 
-/* Restaurant Details */
+/* Restaurant Data */
 
 const restaurantName = "Sri Venkateswara Family Restaurant";
 const restaurantAddress = "Main Road, Tanuku, Andhra Pradesh";
 const restaurantMobile = "";
 
-/* ==============================
-   ORDER DATA
-================================ */
+/* Order Data */
 
 const orderNumber = "1024";
 
 let orderItems = [
-
     {
         name: "Biryani",
         qty: 2,
         price: 100
     }
-
 ];
 
 let orderDeliveryFee = 20;
 let orderHandlingFee = 5;
 let orderDiscount = 0;
 
+/* Payment Data */
+
+let orderPaymentMethod = "cod";
+let orderPaymentStatus = "pending";
+
+/* Amount Already Paid */
+
+let orderPaidAmount = 0;
+
 /* Delivery Partner Data */
 
 let deliveryPartner = {
-
     assigned: true,
-
     name: "Ram",
-
     mobile: "",
-
     image: "partner.webp",
-
     status: "on_the_way"
-
 };
 
-/* ==============================
-   PRICE FORMAT
-================================ */
+/* Format Price */
 
-function orderPlacedFormatPrice(amount) {
+function orderPlacedFormatPrice(amount, showSuffix = true) {
 
     const number = Number(amount) || 0;
 
     const formatted = number.toLocaleString(
         "en-IN",
         {
-            minimumFractionDigits: Number.isInteger(number) ? 0 : 2,
+            minimumFractionDigits:
+                Number.isInteger(number) ? 0 : 2,
+
             maximumFractionDigits: 2
         }
     );
 
     return '<span class="orderPlacedRupee">₹</span>'
-        + formatted + '/-';
+        + formatted
+        + (showSuffix ? '/-' : '');
 
 }
 
 /* ==============================
-   RENDER ORDER DETAILS
+   UPDATE TO PAY SECTION
 ================================ */
+
+function orderPlacedRenderPayment(finalTotal) {
+
+    const paymentSection = document.getElementById(
+        "orderPlacedPaymentSection"
+    );
+
+    const paymentAmount = document.getElementById(
+        "orderPlacedPaymentAmount"
+    );
+
+    const method = String(orderPaymentMethod || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[\s-]+/g, "_");
+
+    const status = String(orderPaymentStatus || "")
+        .trim()
+        .toLowerCase();
+
+    const isCOD = [
+        "cod",
+        "cash",
+        "cash_on_delivery",
+        "pay_on_delivery"
+    ].includes(method);
+
+    const isPaid = [
+        "paid",
+        "success",
+        "completed"
+    ].includes(status);
+
+    const remainingAmount = Math.max(
+        0,
+        Number(finalTotal) - (Number(orderPaidAmount) || 0)
+    );
+
+    /* Hide If Already Paid */
+
+    paymentSection.hidden =
+        !isCOD || isPaid || remainingAmount <= 0;
+
+    /* Update Amount */
+
+    paymentAmount.innerHTML = orderPlacedFormatPrice(
+        remainingAmount,
+        false
+    );
+
+}
+
+/* Render Order Details */
 
 function orderPlacedRenderOrderDetails() {
 
@@ -1072,27 +1180,21 @@ function orderPlacedRenderOrderDetails() {
         itemsCount += quantity;
 
         const row = document.createElement("div");
-
         row.className = "orderPlacedOrderItem";
 
         const left = document.createElement("div");
-
         left.className = "orderPlacedOrderItemLeft";
 
         const itemName = document.createElement("span");
-
         itemName.textContent = item.name;
 
         const itemQty = document.createElement("span");
-
         itemQty.className = "orderPlacedOrderItemQty";
-
         itemQty.textContent = "x" + quantity;
 
         left.append(itemName, itemQty);
 
         const price = document.createElement("div");
-
         price.className = "orderPlacedOrderItemPrice";
 
         price.innerHTML = orderPlacedFormatPrice(
@@ -1112,7 +1214,7 @@ function orderPlacedRenderOrderDetails() {
     ).textContent = itemsCount +
         (itemsCount === 1 ? " item" : " items");
 
-    /* Bill Amounts */
+    /* Items Total */
 
     document.getElementById(
         "orderPlacedItemsTotal"
@@ -1120,11 +1222,15 @@ function orderPlacedRenderOrderDetails() {
         itemsTotal
     );
 
+    /* Delivery Fee */
+
     document.getElementById(
         "orderPlacedDeliveryFee"
     ).innerHTML = orderPlacedFormatPrice(
         orderDeliveryFee
     );
+
+    /* Handling Fee */
 
     document.getElementById(
         "orderPlacedHandlingFee"
@@ -1162,15 +1268,38 @@ function orderPlacedRenderOrderDetails() {
         finalTotal
     );
 
-}
+    /* Update To Pay Amount */
 
-/* Initial Order Render */
+    orderPlacedRenderPayment(finalTotal);
+
+}
 
 orderPlacedRenderOrderDetails();
 
-/* ==============================
-   ORDER DROPDOWN TOGGLE
-================================ */
+/* Update Payment Dynamically */
+
+function orderPlacedUpdatePayment(data = {}) {
+
+    if (data.method !== undefined) {
+        orderPaymentMethod = data.method;
+    }
+
+    if (data.status !== undefined) {
+        orderPaymentStatus = data.status;
+    }
+
+    if (data.paidAmount !== undefined) {
+        orderPaidAmount = Math.max(
+            0,
+            Number(data.paidAmount) || 0
+        );
+    }
+
+    orderPlacedRenderOrderDetails();
+
+}
+
+/* Order Dropdown */
 
 const receiptButton = document.getElementById(
     "orderPlacedReceiptRow"
@@ -1321,11 +1450,8 @@ function orderPlacedRenderPartner() {
 function orderPlacedUpdatePartner(newData) {
 
     deliveryPartner = {
-
         ...deliveryPartner,
-
         ...newData
-
     };
 
     orderPlacedRenderPartner();
@@ -1351,7 +1477,7 @@ window.addEventListener(
     orderPlacedFitPartnerName
 );
 
-/* Chat With Delivery Partner */
+/* Partner Chat */
 
 document.getElementById(
     "orderPlacedPartnerChat"
@@ -1371,7 +1497,7 @@ document.getElementById(
 
 });
 
-/* Call Delivery Partner */
+/* Partner Call */
 
 document.getElementById(
     "orderPlacedPartnerCall"
