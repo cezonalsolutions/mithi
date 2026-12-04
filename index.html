@@ -87,6 +87,103 @@ body {
     color: #ffffff;
 }
 
+/* ==============================
+   NEW MESSAGE NOTIFICATION
+================================ */
+
+.orderPlacedMessageBar {
+    display: none;
+    width: 100%;
+    background: #ffffff;
+    color: #171717;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.orderPlacedMessageBar.isVisible {
+    display: block;
+    animation: orderPlacedMessageSlide 0.25s ease;
+}
+
+.orderPlacedMessageInner {
+    width: 100%;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+}
+
+/* Black FA Chat Icon */
+
+.orderPlacedMessageIcon {
+    font-size: 22px;
+    color: #171717;
+    flex-shrink: 0;
+}
+
+/* Two Line Message Text */
+
+.orderPlacedMessageInfo {
+    flex: 1;
+    min-width: 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 17px;
+    color: #171717;
+}
+
+.orderPlacedMessageLine {
+    display: block;
+    white-space: nowrap;
+}
+
+/* Chat Now - Only Text */
+
+.orderPlacedMessageChatNow {
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    color: #ef4444;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* Close X */
+
+.orderPlacedMessageClose {
+    width: 22px;
+    height: 28px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #777777;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+@keyframes orderPlacedMessageSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* Map */
 
 .orderPlacedMapWrapper {
@@ -143,6 +240,7 @@ body {
     height: 45%;
     z-index: 2;
     pointer-events: none;
+
     background: linear-gradient(
         to bottom,
         rgba(255,255,255,0) 0%,
@@ -436,6 +534,7 @@ body {
     grid-template-rows: 0fr;
     opacity: 0;
     visibility: hidden;
+
     transition:
         grid-template-rows 0.35s ease,
         opacity 0.25s ease,
@@ -676,9 +775,7 @@ body {
     color: #777777;
 }
 
-/* ==============================
-   CANCEL ORDER BUTTON
-================================ */
+/* Cancel Order Button */
 
 .orderPlacedCancelSection {
     width: 100%;
@@ -725,9 +822,7 @@ body {
     pointer-events: none;
 }
 
-/* ==============================
-   CANCEL CONFIRMATION POPUP
-================================ */
+/* Cancel Confirmation Popup */
 
 .orderPlacedCancelOverlay {
     position: fixed;
@@ -740,6 +835,7 @@ body {
     background: rgba(0,0,0,0.45);
     opacity: 0;
     visibility: hidden;
+
     transition:
         opacity 0.25s ease,
         visibility 0.25s ease;
@@ -837,9 +933,7 @@ body {
     display: none;
 }
 
-/* ==============================
-   SMALL LOADING SPINNER
-================================ */
+/* Small Loading Spinner */
 
 .orderPlacedCancelSpinner {
     display: inline-block;
@@ -852,8 +946,6 @@ body {
     border-radius: 50%;
     animation: orderPlacedCancelSpin 0.65s linear infinite;
 }
-
-/* White Spinner Inside Yes Button */
 
 .orderPlacedCancelYes .orderPlacedCancelSpinner {
     border-color: rgba(255,255,255,0.30);
@@ -889,6 +981,23 @@ body {
         font-size: 14px;
     }
 
+    .orderPlacedMessageInner {
+        gap: 7px;
+        padding: 10px 9px;
+    }
+
+    .orderPlacedMessageIcon {
+        font-size: 19px;
+    }
+
+    .orderPlacedMessageChatNow {
+        font-size: 11px;
+    }
+
+    .orderPlacedMessageClose {
+        width: 18px;
+    }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -898,6 +1007,10 @@ body {
     .orderPlacedCancelOverlay,
     .orderPlacedCancelPopup {
         transition: none;
+    }
+
+    .orderPlacedMessageBar.isVisible {
+        animation: none;
     }
 
 }
@@ -942,6 +1055,55 @@ body {
          id="orderPlacedStatus">
 
         Order accepted by restaurant
+
+    </div>
+
+    <!-- NEW MESSAGE NOTIFICATION -->
+
+    <div class="orderPlacedMessageBar"
+         id="orderPlacedMessageBar"
+         aria-live="polite">
+
+        <div class="orderPlacedMessageInner">
+
+            <i class="fa-regular fa-comment-dots
+                      orderPlacedMessageIcon"
+               aria-hidden="true"></i>
+
+            <div class="orderPlacedMessageInfo"
+                 id="orderPlacedMessageInfo">
+
+                <span class="orderPlacedMessageLine"
+                      id="orderPlacedMessageText">
+
+                    You have 1 new message
+
+                </span>
+
+                <span class="orderPlacedMessageLine">
+
+                    from the delivery partner
+
+                </span>
+
+            </div>
+
+            <button class="orderPlacedMessageChatNow"
+                    id="orderPlacedMessageChatNow">
+
+                Chat now
+
+            </button>
+
+            <button class="orderPlacedMessageClose"
+                    id="orderPlacedMessageClose"
+                    aria-label="Close notification">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
 
     </div>
 
@@ -1062,7 +1224,8 @@ body {
             aria-expanded="false"
             aria-controls="orderPlacedOrderDropdown">
 
-        <i class="fa-regular fa-file-lines orderPlacedReceiptIcon"></i>
+        <i class="fa-regular fa-file-lines
+                  orderPlacedReceiptIcon"></i>
 
         <div class="orderPlacedReceiptInfo">
 
@@ -1082,7 +1245,8 @@ body {
 
         </div>
 
-        <i class="fa-solid fa-chevron-down orderPlacedReceiptArrow"></i>
+        <i class="fa-solid fa-chevron-down
+                  orderPlacedReceiptArrow"></i>
 
     </button>
 
@@ -1096,13 +1260,9 @@ body {
 
             <div class="orderPlacedDropdownContent">
 
-                <!-- Date & Time -->
-
                 <div class="orderPlacedDateTime"
                      id="orderPlacedDateTime">
                 </div>
-
-                <!-- Items -->
 
                 <div class="orderPlacedOrderItems"
                      id="orderPlacedOrderItems">
@@ -1165,8 +1325,6 @@ body {
 
                 </div>
 
-                <!-- Final Total -->
-
                 <div class="orderPlacedFinalTotal">
 
                     <span class="orderPlacedFinalTotalLabel">
@@ -1209,7 +1367,8 @@ body {
 
         </div>
 
-        <i class="fa-solid fa-chevron-right orderPlacedSupportArrow"></i>
+        <i class="fa-solid fa-chevron-right
+                  orderPlacedSupportArrow"></i>
 
     </button>
 
@@ -1362,6 +1521,176 @@ let deliveryPartner = {
 
 };
 
+/* Normalize Status */
+
+function orderPlacedNormalizeStatus(status) {
+
+    return String(status || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[\s-]+/g, "_");
+
+}
+
+/* ==============================
+   NEW MESSAGE NOTIFICATION
+================================ */
+
+const orderPlacedMessageBar =
+    document.getElementById("orderPlacedMessageBar");
+
+const orderPlacedMessageText =
+    document.getElementById("orderPlacedMessageText");
+
+const orderPlacedMessageInfo =
+    document.getElementById("orderPlacedMessageInfo");
+
+const orderPlacedMessageChatNow =
+    document.getElementById("orderPlacedMessageChatNow");
+
+const orderPlacedMessageClose =
+    document.getElementById("orderPlacedMessageClose");
+
+let orderPlacedUnreadMessages = 0;
+
+/* Auto Fit Message Text */
+
+function orderPlacedFitMessageText() {
+
+    if (!orderPlacedMessageInfo.clientWidth) {
+        return;
+    }
+
+    orderPlacedMessageInfo.style.fontSize = "13px";
+
+    const lines = orderPlacedMessageInfo.querySelectorAll(
+        ".orderPlacedMessageLine"
+    );
+
+    let longestWidth = 0;
+
+    lines.forEach(function(line) {
+
+        longestWidth = Math.max(
+            longestWidth,
+            line.scrollWidth
+        );
+
+    });
+
+    const availableWidth =
+        orderPlacedMessageInfo.clientWidth;
+
+    if (longestWidth > availableWidth) {
+
+        const fittedSize = Math.floor(
+            (13 * availableWidth / longestWidth) * 100
+        ) / 100;
+
+        orderPlacedMessageInfo.style.fontSize =
+            fittedSize + "px";
+
+    }
+
+}
+
+/* Show New Message Notification */
+
+function orderPlacedShowNewMessage(count = 1) {
+
+    const numericCount = Number(count);
+
+    orderPlacedUnreadMessages = Number.isFinite(numericCount)
+        ? Math.max(0, Math.floor(numericCount))
+        : 0;
+
+    if (orderPlacedUnreadMessages === 0) {
+
+        orderPlacedMessageBar.classList.remove(
+            "isVisible"
+        );
+
+        return;
+
+    }
+
+    orderPlacedMessageText.textContent =
+
+        "You have " +
+
+        orderPlacedUnreadMessages +
+
+        (
+            orderPlacedUnreadMessages === 1
+                ? " new message"
+                : " new messages"
+        );
+
+    orderPlacedMessageBar.classList.add(
+        "isVisible"
+    );
+
+    requestAnimationFrame(
+        orderPlacedFitMessageText
+    );
+
+}
+
+/* Receive New Message */
+
+function orderPlacedReceiveMessage() {
+
+    orderPlacedShowNewMessage(
+        orderPlacedUnreadMessages + 1
+    );
+
+}
+
+/* Close Notification */
+
+orderPlacedMessageClose.addEventListener(
+    "click",
+    function () {
+
+        orderPlacedMessageBar.classList.remove(
+            "isVisible"
+        );
+
+    }
+);
+
+/* Mark Messages Read */
+
+function orderPlacedMarkMessagesRead() {
+
+    orderPlacedUnreadMessages = 0;
+
+    orderPlacedMessageBar.classList.remove(
+        "isVisible"
+    );
+
+}
+
+/* Chat Now Click */
+
+orderPlacedMessageChatNow.addEventListener(
+    "click",
+    function () {
+
+        document.getElementById(
+            "orderPlacedPartnerChat"
+        ).click();
+
+    }
+);
+
+/* Responsive Message Text */
+
+window.addEventListener(
+    "resize",
+    orderPlacedFitMessageText
+);
+
 /* Format Date & Time */
 
 function orderPlacedRenderDateTime() {
@@ -1402,9 +1731,13 @@ function orderPlacedRenderDateTime() {
     );
 
     dateElement.textContent =
+
         "Order placed on " +
+
         formattedDate +
+
         ", " +
+
         formattedTime;
 
 }
@@ -1430,17 +1763,6 @@ function orderPlacedFormatPrice(amount, showSuffix = true) {
     return '<span class="orderPlacedRupee">₹</span>'
         + formatted
         + (showSuffix ? '/-' : '');
-
-}
-
-/* Normalize Status */
-
-function orderPlacedNormalizeStatus(status) {
-
-    return String(status || "")
-        .trim()
-        .toLowerCase()
-        .replace(/[\s-]+/g, "_");
 
 }
 
@@ -1578,14 +1900,10 @@ function orderPlacedRenderOrderDetails() {
 
     });
 
-    /* Items Count */
-
     document.getElementById(
         "orderPlacedItemsCount"
     ).textContent = itemsCount +
         (itemsCount === 1 ? " item" : " items");
-
-    /* Items Total */
 
     document.getElementById(
         "orderPlacedItemsTotal"
@@ -1593,23 +1911,17 @@ function orderPlacedRenderOrderDetails() {
         itemsTotal
     );
 
-    /* Delivery Fee */
-
     document.getElementById(
         "orderPlacedDeliveryFee"
     ).innerHTML = orderPlacedFormatPrice(
         orderDeliveryFee
     );
 
-    /* Handling Fee */
-
     document.getElementById(
         "orderPlacedHandlingFee"
     ).innerHTML = orderPlacedFormatPrice(
         orderHandlingFee
     );
-
-    /* Discount */
 
     document.getElementById(
         "orderPlacedDiscountRow"
@@ -1622,8 +1934,6 @@ function orderPlacedRenderOrderDetails() {
     ).innerHTML = "-" + orderPlacedFormatPrice(
         orderDiscount
     );
-
-    /* Final Total */
 
     const finalTotal = Math.max(
 
@@ -1800,7 +2110,11 @@ function orderPlacedRenderPartner() {
     );
 
     if (!isAssigned) {
+
+        orderPlacedMarkMessagesRead();
+
         return;
+
     }
 
     document.getElementById(
@@ -1869,17 +2183,28 @@ document.getElementById(
         return;
     }
 
-    console.log(
+    if (typeof window.openDeliveryPartnerChat === "function") {
 
-        "Open delivery partner chat:",
+        window.openDeliveryPartnerChat(
+            orderNumber,
+            deliveryPartner
+        );
 
-        deliveryPartner.name,
+    } else {
 
-        orderNumber
+        console.log(
+            "Open delivery partner chat:",
+            deliveryPartner.name,
+            orderNumber
+        );
 
-    );
+    }
 
-    // Connect delivery partner chat here.
+    /*
+     * Call orderPlacedMarkMessagesRead()
+     * after the actual chat has opened
+     * and messages have been marked read.
+     */
 
 });
 
@@ -1934,8 +2259,6 @@ document.getElementById(
     restaurantAddress,
     3
 );
-
-/* Order Number */
 
 document.getElementById(
     "orderPlacedReceiptNumber"
@@ -2148,8 +2471,6 @@ cancelNo.addEventListener(
     orderPlacedCloseCancelPopup
 );
 
-/* Outside Tap Close */
-
 cancelOverlay.addEventListener("click", function(event) {
 
     if (event.target === cancelOverlay) {
@@ -2159,8 +2480,6 @@ cancelOverlay.addEventListener("click", function(event) {
     }
 
 });
-
-/* Escape Key Close */
 
 document.addEventListener("keydown", function(event) {
 
@@ -2178,9 +2497,7 @@ document.addEventListener("keydown", function(event) {
 
 });
 
-/* ==============================
-   SPINNER LOADING FUNCTION
-================================ */
+/* Spinner Loading Function */
 
 function orderPlacedSetCancelLoading(isLoading) {
 
@@ -2199,14 +2516,10 @@ function orderPlacedSetCancelLoading(isLoading) {
 
     if (isLoading) {
 
-        /* Hide Yes Text */
-
         cancelYes.innerHTML = `
             <span class="orderPlacedCancelSpinner"
                   aria-hidden="true"></span>
         `;
-
-        /* Hide Cancel Order Text */
 
         cancelButton.innerHTML = `
             <span class="orderPlacedCancelSpinner"
@@ -2235,8 +2548,6 @@ function orderPlacedSetCancelLoading(isLoading) {
 
     } else {
 
-        /* Restore Original Text */
-
         cancelYes.textContent = "Yes";
 
         cancelButton.textContent = "Cancel order";
@@ -2253,9 +2564,7 @@ function orderPlacedSetCancelLoading(isLoading) {
 
 }
 
-/* ==============================
-   CONFIRM CANCELLATION
-================================ */
+/* Confirm Cancellation */
 
 cancelYes.addEventListener("click", async function () {
 
@@ -2274,8 +2583,6 @@ cancelYes.addEventListener("click", async function () {
 
     cancelMessage.textContent = "";
 
-    /* Show Small Spinner Only */
-
     orderPlacedSetCancelLoading(true);
 
     let cancellationSuccess = false;
@@ -2283,10 +2590,9 @@ cancelYes.addEventListener("click", async function () {
     try {
 
         /*
-         * Connect your authenticated cancellation API.
-         *
+         * Connect authenticated cancellation API.
          * Server must verify order ownership,
-         * order status and cancellation eligibility.
+         * current status and cancellation eligibility.
          */
 
         if (
@@ -2315,8 +2621,6 @@ cancelYes.addEventListener("click", async function () {
 
         }
 
-        /* Update Only After Server Confirmation */
-
         currentOrderStatus = "cancelled";
 
         document.getElementById(
@@ -2341,8 +2645,6 @@ cancelYes.addEventListener("click", async function () {
 
     } finally {
 
-        /* Remove Spinner & Restore Text */
-
         orderPlacedSetCancelLoading(false);
 
         orderPlacedRenderCancelButton();
@@ -2357,7 +2659,7 @@ cancelYes.addEventListener("click", async function () {
 
 });
 
-/* Update Order Status Dynamically */
+/* Update Order Status */
 
 function orderPlacedUpdateStatus(status, canCancel) {
 
@@ -2533,6 +2835,18 @@ const mapResizeObserver = new ResizeObserver(() => {
 mapResizeObserver.observe(
     document.getElementById("orderPlacedMap")
 );
+
+/* ==============================
+   DEMO NEW MESSAGE
+================================ */
+
+/*
+ * Testing purpose only.
+ * Remove this line after connecting
+ * actual realtime message data.
+ */
+
+orderPlacedShowNewMessage(1);
 
 </script>
 
